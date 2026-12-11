@@ -5,6 +5,8 @@ import SchemeCard from '../components/SchemeCard';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { SCHEMES_DATA } from '../data/schemesData';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
+import { getLocalSchemes } from '../utils/schemesStore';
 
 export const ExploreSchemesPage = () => {
   const { t } = useLanguage();
@@ -50,8 +52,8 @@ export const ExploreSchemesPage = () => {
         // Backend offline: run local filter
       }
 
-      // Local client filtering fallback
-      let filtered = [...SCHEMES_DATA];
+      // Local client filtering fallback (uses any admin-saved updates if backend offline)
+      let filtered = [...getLocalSchemes()];
 
       if (searchTerm) {
         const q = searchTerm.toLowerCase().trim();
@@ -138,7 +140,7 @@ export const ExploreSchemesPage = () => {
             {t('nav.explore')}
           </h1>
           <p style={{ color: '#64748b', fontSize: '0.95rem' }}>
-            Browse through 36+ verified government welfare initiatives across South India and Central Government.
+            Browse through {SCHEMES_DATA.length}+ verified government welfare initiatives across South India and Central Government.
           </p>
         </div>
 
@@ -190,12 +192,15 @@ export const ExploreSchemesPage = () => {
                 style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '0.85rem' }}
               >
                 <option value="All">{t('allStates')}</option>
-                <option value="Karnataka">Karnataka (6)</option>
-                <option value="Kerala">Kerala (6)</option>
-                <option value="Tamil Nadu">Tamil Nadu (6)</option>
-                <option value="Andhra Pradesh">Andhra Pradesh (6)</option>
-                <option value="Telangana">Telangana (6)</option>
-                <option value="Central">Central Schemes (6)</option>
+                {ALL_INDIA_STATES.map(st => {
+                  const val = st.id === 'central' ? 'Central' : st.name;
+                  const count = SCHEMES_DATA.filter(s => s.state === val).length;
+                  return (
+                    <option key={st.id} value={val}>
+                      {st.name} ({count})
+                    </option>
+                  );
+                })}
               </select>
             </div>
 

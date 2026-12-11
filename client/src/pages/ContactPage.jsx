@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Icon from '../components/Icons';
 import DisclaimerBanner from '../components/DisclaimerBanner';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
 
 export const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -131,11 +132,10 @@ export const ContactPage = () => {
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                       style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
                     >
-                      <option value="Karnataka">Karnataka</option>
-                      <option value="Kerala">Kerala</option>
-                      <option value="Tamil Nadu">Tamil Nadu</option>
-                      <option value="Andhra Pradesh">Andhra Pradesh</option>
-                      <option value="Telangana">Telangana</option>
+                      {ALL_INDIA_STATES.map(st => {
+                        const val = st.id === 'central' ? 'Central' : st.name;
+                        return <option key={st.id} value={val}>{st.name}</option>;
+                      })}
                     </select>
                   </div>
                 </div>

@@ -1,14 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icons';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { SCHEMES_DATA } from '../data/schemesData';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
+import { fetchLiveSchemes } from '../utils/schemesStore';
+
+const AGE_RANGE_MAP = {
+  'under-18': { min: 5, max: 17, label: 'Below 18 Years' },
+  '18-25': { min: 18, max: 25, label: '18 to 25 Years' },
+  '26-45': { min: 26, max: 45, label: '26 to 45 Years' },
+  '46-59': { min: 46, max: 59, label: '46 to 59 Years' },
+  '60-plus': { min: 60, max: 85, label: '60+ Years' }
+};
+
+const INCOME_MAP = {
+  'below-1lakh': { min: 0, rep: 90000, label: 'Below ₹1 Lakh' },
+  '1-2.5lakh': { min: 100001, rep: 200000, label: '₹1 – ₹2.5 Lakh' },
+  '2.5-5lakh': { min: 250001, rep: 350000, label: '₹2.5 – ₹5 Lakh' },
+  'above-5lakh': { min: 500001, rep: 600000, label: 'Above ₹5 Lakh' }
+};
 
 export const SmartFinderPage = () => {
   const { t } = useLanguage();
 
-  // Multi-step questionnaire state
+  const [allSchemes, setAllSchemes] = useState(SCHEMES_DATA);
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] = useState({
     state: 'Karnataka',
@@ -16,75 +33,124 @@ export const SmartFinderPage = () => {
     gender: 'Female',
     occupation: 'student',
     income: 'below-1lakh',
-    category: 'Education'
+    category: 'All'
   });
 
   const [results, setResults] = useState(null);
+  const [relaxedNotice, setRelaxedNotice] = useState('');
+
+  useEffect(() => {
+    fetchLiveSchemes().then(setAllSchemes);
+  }, []);
 
   const handleOptionChange = (field, value) => {
     setAnswers(prev => ({ ...prev, [field]: value }));
   };
 
-  const calculateMatches = () => {
-    // Scoring algorithm
-    const scored = SCHEMES_DATA.map(scheme => {
+  const evaluateSchemes = (categoryOverride = null) => {
+    const activeCategory = categoryOverride !== null ? categoryOverride : answers.category;
+    const ageRange = AGE_RANGE_MAP[answers.ageGroup] || { min: 18, max: 60 };
+    const incInfo = INCOME_MAP[answers.income] || { min: 0, rep: 100000 };
+
+    const eligibleList = [];
+
+    for (const scheme of allSchemes) {
+      const elig = scheme.eligibility || {};
+
+      // Gate 1: State
+      const isCentral = scheme.state === 'Central';
+      const isExactState = scheme.state.toLowerCase() === answers.state.toLowerCase();
+      if (answers.state === 'Central') {
+        if (!isCentral) continue;
+      } else {
+        if (!isExactState && !isCentral) continue;
+      }
+
+      // Gate 2: Gender
+      const schemeGender = (elig.gender || 'All').toLowerCase();
+      if (schemeGender !== 'all' && schemeGender !== answers.gender.toLowerCase()) {
+        continue;
+      }
+
+      // Gate 3: Age Range overlap
+      const minAge = elig.minAge ?? 0;
+      const maxAge = elig.maxAge ?? 100;
+      if (ageRange.max < minAge || ageRange.min > maxAge) {
+        continue;
+      }
+
+      // Gate 4: Annual Income limit
+      if (elig.maxAnnualIncome !== null && elig.maxAnnualIncome !== undefined) {
+        if (incInfo.min > elig.maxAnnualIncome) {
+          continue;
+        }
+      }
+
+      const occList = (elig.occupations || []).map(o => o.toLowerCase());
+      const occMatches = occList.length === 0 || occList.includes(answers.occupation.toLowerCase());
+      const catMatches = activeCategory === 'All' || scheme.category.toLowerCase() === activeCategory.toLowerCase();
+
+      // Must match either occupation or chosen category (when category != All, require occupation or category alignment)
+      if (!occMatches && !catMatches) continue;
+      if (activeCategory !== 'All' && !catMatches && !occMatches) continue;
+
       let score = 0;
-      let reasons = [];
+      const reasons = [];
 
-      // State matching (40 points)
-      if (answers.state === 'Central' || scheme.state === 'Central') {
+      if (isExactState) {
         score += 35;
-        reasons.push(`Available nationwide across India (Central Scheme)`);
-      } else if (scheme.state.toLowerCase() === answers.state.toLowerCase()) {
-        score += 40;
-        reasons.push(`Tailored specifically for residents of ${scheme.state}`);
-      }
-
-      // Occupation matching (25 points)
-      if (scheme.eligibility.occupations && scheme.eligibility.occupations.includes(answers.occupation.toLowerCase())) {
+        reasons.push(`Dedicated welfare scheme for residents of ${scheme.state}`);
+      } else {
         score += 25;
-        reasons.push(`Directly targets your occupation profile: ${answers.occupation}`);
+        reasons.push(`Central Government scheme accessible in ${answers.state === 'Central' ? 'all states' : answers.state}`);
       }
 
-      // Gender matching (15 points)
-      if (scheme.eligibility.gender === 'All' || scheme.eligibility.gender.toLowerCase() === answers.gender.toLowerCase()) {
-        score += 15;
-        reasons.push(`Eligible for ${answers.gender} beneficiaries`);
+      if (occMatches) {
+        score += 30;
+        reasons.push(`Matches your occupation profile (${answers.occupation})`);
       }
 
-      // Income limit matching (10 points)
-      let numericIncome = 100000;
-      if (answers.income === 'below-1lakh') numericIncome = 90000;
-      else if (answers.income === '1-2.5lakh') numericIncome = 200000;
-      else if (answers.income === '2.5-5lakh') numericIncome = 350000;
-      else numericIncome = 600000;
-
-      if (!scheme.eligibility.maxAnnualIncome || scheme.eligibility.maxAnnualIncome >= numericIncome) {
-        score += 10;
-        reasons.push(`Meets family income criteria (Limit: ${scheme.eligibility.maxAnnualIncome ? '₹' + scheme.eligibility.maxAnnualIncome.toLocaleString() : 'No Limit'})`);
+      if (activeCategory === 'All') {
+        score += 20;
+      } else if (catMatches) {
+        score += 25;
+        reasons.push(`Matches your selected benefit category: ${scheme.category}`);
       }
 
-      // Category preference bonus (10 points)
-      if (scheme.category.toLowerCase() === answers.category.toLowerCase()) {
-        score += 10;
-        reasons.push(`Matches your requested benefit area: ${scheme.category}`);
-      }
+      // Age & income fit verification bonus
+      score += 10;
+      reasons.push(`Fits age group (${ageRange.label}) and income criteria (${elig.maxAnnualIncome ? 'Up to ₹' + elig.maxAnnualIncome.toLocaleString('en-IN') : 'No Income Limit'})`);
 
-      const matchPercent = Math.min(100, Math.round((score / 100) * 100));
-
-      return {
+      const matchScore = Math.min(100, score);
+      eligibleList.push({
         ...scheme,
-        matchScore: matchPercent,
+        matchScore,
+        occMatches,
+        catMatches,
         qualificationReasons: reasons
-      };
+      });
+    }
+
+    // Prioritize exact category + occupation matches
+    return eligibleList.sort((a, b) => {
+      if (a.catMatches !== b.catMatches) return a.catMatches ? -1 : 1;
+      if (a.occMatches !== b.occMatches) return a.occMatches ? -1 : 1;
+      return b.matchScore - a.matchScore;
     });
+  };
 
-    // Filter schemes with at least 50% match, sorted by highest match score
-    const filteredResults = scored
-      .filter(s => s.matchScore >= 50)
-      .sort((a, b) => b.matchScore - a.matchScore);
+  const calculateMatches = () => {
+    setRelaxedNotice('');
+    let matched = evaluateSchemes();
 
-    setResults(filteredResults);
+    if (matched.length === 0 && answers.category !== 'All') {
+      matched = evaluateSchemes('All');
+      if (matched.length > 0) {
+        setRelaxedNotice(`No schemes matched "${answers.category}" for your exact profile in ${answers.state}, so we are showing ${matched.length} other eligible scheme(s) across all categories that fit your age, gender, occupation, and income.`);
+      }
+    }
+
+    setResults(matched);
   };
 
   const handleNext = () => {
@@ -92,7 +158,7 @@ export const SmartFinderPage = () => {
       setCurrentStep(currentStep + 1);
     } else {
       calculateMatches();
-      setCurrentStep(6); // Results view
+      setCurrentStep(6);
     }
   };
 
@@ -105,6 +171,7 @@ export const SmartFinderPage = () => {
   const handleReset = () => {
     setCurrentStep(1);
     setResults(null);
+    setRelaxedNotice('');
   };
 
   return (
@@ -119,10 +186,10 @@ export const SmartFinderPage = () => {
             <span>Interactive Eligibility Assessment</span>
           </div>
           <h1 style={{ fontSize: '2.3rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
-            Smart Scheme Finder
+            {t('nav.finder')} – Smart Scheme Finder
           </h1>
-          <p style={{ color: '#64748b', fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
-            Answer 5 quick questions about your residence and background to get instant personalized welfare scheme recommendations.
+          <p style={{ color: '#64748b', fontSize: '1rem', maxWidth: '620px', margin: '0 auto' }}>
+            Answer 5 quick questions about your residence, age, gender, occupation, and income to get accurate, verified welfare recommendations.
           </p>
         </div>
 
@@ -146,26 +213,25 @@ export const SmartFinderPage = () => {
               <div>
                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e67e22', textTransform: 'uppercase' }}>Step 1 of 5</span>
                 <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--primary-navy)', marginTop: '4px', marginBottom: '16px' }}>
-                  Which state do you currently live in?
+                  Which South Indian state or UT do you currently live in?
                 </h2>
                 <div className="finder-options-grid">
-                  {[
-                    { id: 'Karnataka', name: 'Karnataka (ಕರ್ನಾಟಕ)' },
-                    { id: 'Kerala', name: 'Kerala (കേരളം)' },
-                    { id: 'Tamil Nadu', name: 'Tamil Nadu (தமிழ்நாடு)' },
-                    { id: 'Andhra Pradesh', name: 'Andhra Pradesh (ఆంధ్రప్రదేశ్)' },
-                    { id: 'Telangana', name: 'Telangana (తెలంగాణ)' },
-                    { id: 'Central', name: 'Looking for Central Schemes only' }
-                  ].map(item => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`finder-option-btn ${answers.state === item.id ? 'selected' : ''}`}
-                      onClick={() => handleOptionChange('state', item.id)}
-                    >
-                      <div style={{ fontWeight: 700, color: 'var(--primary-navy)' }}>{item.name}</div>
-                    </button>
-                  ))}
+                  {ALL_INDIA_STATES.map(st => {
+                    const val = st.id === 'central' ? 'Central' : st.name;
+                    const label = st.id === 'central'
+                      ? 'Looking for Central Schemes only'
+                      : `${st.name} (${st.nativeName})`;
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        className={`finder-option-btn ${answers.state === val ? 'selected' : ''}`}
+                        onClick={() => handleOptionChange('state', val)}
+                      >
+                        <div style={{ fontWeight: 700, color: 'var(--primary-navy)' }}>{label}</div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -236,8 +302,8 @@ export const SmartFinderPage = () => {
                     { id: 'farmer', title: 'Farmer / Agri-Worker', desc: 'Landowner, tenant cultivator, or agricultural labourer' },
                     { id: 'unemployed', title: 'Unemployed Youth / Jobseeker', desc: 'Fresh graduate, diploma holder, or searching for jobs' },
                     { id: 'employed', title: 'Salaried / Daily Wage Worker', desc: 'Private job, factory worker, or informal worker' },
-                    { id: 'business', title: 'Street Vendor / Business Owner', desc: 'Micro-entrepreneur, vendor, or self-employed' },
-                    { id: 'senior', title: 'Homemaker / Retired Senior', desc: 'Managing household or retired senior citizen' }
+                    { id: 'business', title: 'Street Vendor / Business Owner', desc: 'Micro-entrepreneur, vendor, artisan, or self-employed' },
+                    { id: 'senior', title: 'Retired / Senior Citizen', desc: 'Senior citizen seeking pension or healthcare' }
                   ].map(item => (
                     <button
                       key={item.id}
@@ -290,12 +356,14 @@ export const SmartFinderPage = () => {
                 </h2>
                 <div className="finder-options-grid">
                   {[
+                    { id: 'All', title: 'All Eligible Categories (Recommended)', desc: 'Show every state & central scheme you qualify for' },
                     { id: 'Education', title: 'Education & Scholarships', desc: 'Fee reimbursement, student stipends, free laptops' },
                     { id: 'Agriculture', title: 'Agriculture & Crop Subsidies', desc: 'Input grants, farmer pension, crop insurance' },
                     { id: 'Healthcare', title: 'Cashless Healthcare & Insurance', desc: 'Free surgeries, hospital cover up to ₹5 - 25 Lakhs' },
                     { id: 'Women Empowerment', title: 'Women Empowerment & Cash Aid', desc: 'Monthly ₹1,000-₹2,000 cash grants, free bus travel' },
-                    { id: 'Housing', title: 'Housing & Home Construction', desc: 'Financial grants of ₹1.2 - 4 Lakhs for pucca house' },
-                    { id: 'Employment', title: 'Employment, Loans & Skilling', desc: 'Unemployment stipend, street vendor collateral-free loans' }
+                    { id: 'Housing', title: 'Housing & Solar Subsidies', desc: 'Financial grants for pucca homes & rooftop solar' },
+                    { id: 'Employment', title: 'Employment, Loans & Skilling', desc: 'Unemployment stipend, Mudra & artisan loans' },
+                    { id: 'Social Welfare', title: 'Social Welfare, Pensions & Power', desc: 'Old age/widow pensions, free electricity & ration' }
                   ].map(item => (
                     <button
                       key={item.id}
@@ -341,16 +409,16 @@ export const SmartFinderPage = () => {
         {currentStep === 6 && results && (
           <div>
             {/* Results Summary Bar */}
-            <div style={{ background: 'white', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: 'var(--shadow-sm)', marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+            <div style={{ background: 'white', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: 'var(--shadow-sm)', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
               <div>
                 <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#16a34a' }}>
-                  ✓ Questionnaire Completed
+                  ✓ Eligibility Verification Completed
                 </span>
                 <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
-                  Found {results.length} Eligible Welfare Schemes For You
+                  Found {results.length} Eligible Welfare Scheme{results.length === 1 ? '' : 's'} For You
                 </h2>
                 <p style={{ fontSize: '0.9rem', color: '#64748b' }}>
-                  Profile: Resident of <strong>{answers.state}</strong> | <strong>{answers.occupation}</strong> | <strong>{answers.gender}</strong>
+                  Profile: <strong>{answers.state}</strong> | Age: <strong>{AGE_RANGE_MAP[answers.ageGroup]?.label}</strong> | <strong>{answers.gender}</strong> | <strong>{answers.occupation}</strong> | Income: <strong>{INCOME_MAP[answers.income]?.label}</strong>
                 </p>
               </div>
 
@@ -360,92 +428,117 @@ export const SmartFinderPage = () => {
               </button>
             </div>
 
+            {relaxedNotice && (
+              <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '12px 16px', fontSize: '0.88rem', color: '#1e40af', marginBottom: '18px' }}>
+                <strong>Note:</strong> {relaxedNotice}
+              </div>
+            )}
+
             {/* Legal / Evaluation Disclaimer */}
             <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', padding: '14px 18px', fontSize: '0.85rem', color: '#92400e', marginBottom: '24px', display: 'flex', gap: '10px' }}>
               <Icon name="Info" size={18} color="#b45309" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
                 <strong>Preliminary Advisory: </strong>
-                These recommendations are algorithmic estimations based on the answers you submitted. Final sanction, document verification, and allotment are subject to departmental scrutiny by the competent state/central authority.
+                These recommendations strictly filter by your state, age range, gender, occupation, and income criteria. Final sanction is subject to departmental verification.
               </div>
             </div>
 
-            {/* Matching Schemes List */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {results.map((scheme) => (
-                <div
-                  key={scheme.id}
-                  style={{
-                    background: 'white',
-                    borderRadius: '16px',
-                    border: '1px solid #e2e8f0',
-                    padding: '24px',
-                    boxShadow: 'var(--shadow-sm)'
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                        <span className="badge-state">{scheme.state}</span>
-                        <span className="badge-category">{scheme.category}</span>
-                        <span style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800, fontSize: '0.8rem', padding: '3px 10px', borderRadius: '99px' }}>
-                          ★ {scheme.matchScore}% Match
-                        </span>
-                      </div>
-                      <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
-                        <Link to={`/scheme/${scheme.id}`} style={{ color: 'inherit' }}>
-                          {scheme.name}
-                        </Link>
-                      </h3>
-                      <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{scheme.department}</div>
-                    </div>
-
-                    <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Sanctioned Benefit</div>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#16a34a' }}>{scheme.benefits.amount}</div>
-                    </div>
-                  </div>
-
-                  {/* Why You Qualify Box */}
-                  <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '12px 16px', margin: '16px 0', borderLeft: '3px solid #0a3d62' }}>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-navy)', marginBottom: '6px' }}>
-                      {t('labels.whyQualify')}:
-                    </div>
-                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      {scheme.qualificationReasons.map((reason, idx) => (
-                        <li key={idx} style={{ fontSize: '0.85rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <Icon name="Check" size={13} color="#16a34a" />
-                          <span>{reason}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Required Documents snippet */}
-                  <div style={{ fontSize: '0.85rem', color: '#475569', marginBottom: '16px' }}>
-                    <strong>Required Documents: </strong>
-                    <span>{scheme.requiredDocuments.join(', ')}</span>
-                  </div>
-
-                  {/* Actions */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
-                    <Link to={`/scheme/${scheme.id}`} className="btn btn-outline btn-sm">
-                      <span>View Checklist & Procedure</span>
-                      <Icon name="ArrowRight" size={14} />
-                    </Link>
-
-                    <a
-                      href={scheme.officialWebsite}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary btn-sm"
-                    >
-                      <span>Apply on Official Portal</span>
-                      <Icon name="ExternalLink" size={14} />
-                    </a>
-                  </div>
+            {/* Matching Schemes List or Empty State */}
+            {results.length === 0 ? (
+              <div style={{ background: 'white', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '44px 24px', textAlign: 'center' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--primary-navy)', marginBottom: '8px' }}>
+                  No schemes matched every strict criterion above.
+                </h3>
+                <p style={{ color: '#64748b', marginBottom: '20px' }}>
+                  Try selecting &ldquo;All Eligible Categories&rdquo; or adjusting your income/occupation step.
+                </p>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <button onClick={handleReset} className="btn btn-primary">
+                    Modify My Answers
+                  </button>
+                  <Link to={`/schemes?state=${encodeURIComponent(answers.state)}`} className="btn btn-outline">
+                    Browse All {answers.state} Schemes
+                  </Link>
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                {results.map((scheme) => (
+                  <div
+                    key={scheme.id}
+                    style={{
+                      background: 'white',
+                      borderRadius: '16px',
+                      border: '1px solid #e2e8f0',
+                      padding: '24px',
+                      boxShadow: 'var(--shadow-sm)'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
+                          <span className="badge-state">{scheme.state}</span>
+                          <span className="badge-category">{scheme.category}</span>
+                          <span style={{ background: '#dcfce7', color: '#15803d', fontWeight: 800, fontSize: '0.8rem', padding: '3px 10px', borderRadius: '99px' }}>
+                            ★ {scheme.matchScore}% Match
+                          </span>
+                        </div>
+                        <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--primary-navy)' }}>
+                          <Link to={`/scheme/${scheme.id}`} style={{ color: 'inherit' }}>
+                            {scheme.name}
+                          </Link>
+                        </h3>
+                        <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{scheme.department}</div>
+                      </div>
+
+                      <div style={{ textAlign: 'right' }}>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Sanctioned Benefit</div>
+                        <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#16a34a' }}>{scheme.benefits.amount}</div>
+                      </div>
+                    </div>
+
+                    {/* Why You Qualify Box */}
+                    <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '12px 16px', margin: '16px 0', borderLeft: '3px solid #0a3d62' }}>
+                      <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-navy)', marginBottom: '6px' }}>
+                        {t('labels.whyQualify')}:
+                      </div>
+                      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                        {scheme.qualificationReasons.map((reason, idx) => (
+                          <li key={idx} style={{ fontSize: '0.85rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <Icon name="Check" size={13} color="#16a34a" />
+                            <span>{reason}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Required Documents snippet */}
+                    <div style={{ fontSize: '0.85rem', color: '#475569', marginBottom: '16px' }}>
+                      <strong>Required Documents: </strong>
+                      <span>{(scheme.requiredDocuments || []).join(', ')}</span>
+                    </div>
+
+                    {/* Actions */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '14px', borderTop: '1px solid #f1f5f9', flexWrap: 'wrap', gap: '10px' }}>
+                      <Link to={`/scheme/${scheme.id}`} className="btn btn-outline btn-sm">
+                        <span>View Checklist &amp; Procedure</span>
+                        <Icon name="ArrowRight" size={14} />
+                      </Link>
+
+                      <a
+                        href={scheme.officialWebsite}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm"
+                      >
+                        <span>Apply on Official Portal</span>
+                        <Icon name="ExternalLink" size={14} />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

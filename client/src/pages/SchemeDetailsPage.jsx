@@ -5,7 +5,7 @@ import DocumentChecklist from '../components/DocumentChecklist';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
-import { SCHEMES_DATA } from '../data/schemesData';
+import { getLocalSchemes } from '../utils/schemesStore';
 
 export const SchemeDetailsPage = () => {
   const { id } = useParams();
@@ -33,7 +33,7 @@ export const SchemeDetailsPage = () => {
         // Fallback
       }
 
-      const found = SCHEMES_DATA.find(s => s.id === id);
+      const found = getLocalSchemes().find(s => s.id === id);
       setScheme(found || null);
       setLoading(false);
     };

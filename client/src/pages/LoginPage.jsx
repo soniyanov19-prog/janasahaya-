@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import Icon from '../components/Icons';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useAuth } from '../context/AuthContext';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
 
 export const LoginPage = () => {
   const { login, register, demoLogin, isAuthenticated, user, logout } = useAuth();
@@ -173,11 +174,9 @@ export const LoginPage = () => {
                       onChange={(e) => setState(e.target.value)}
                       style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
                     >
-                      <option value="Karnataka">Karnataka</option>
-                      <option value="Kerala">Kerala</option>
-                      <option value="Tamil Nadu">Tamil Nadu</option>
-                      <option value="Andhra Pradesh">Andhra Pradesh</option>
-                      <option value="Telangana">Telangana</option>
+                      {ALL_INDIA_STATES.filter(st => st.id !== 'central').map(st => (
+                        <option key={st.id} value={st.name}>{st.name}</option>
+                      ))}
                     </select>
                   </div>
                   <div>

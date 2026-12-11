@@ -27,7 +27,7 @@ export const Navbar = () => {
               <span className="tri-white"></span>
               <span className="tri-green"></span>
             </span>
-            <span>Government Welfare Schemes Discovery Gateway | South India Zone</span>
+            <span>Government Welfare Schemes Discovery Gateway | South India &amp; Central</span>
           </div>
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
             <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Independent Public Welfare Initiative</span>
@@ -61,6 +61,10 @@ export const Navbar = () => {
             <NavLink to="/finder" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <Icon name="Sparkles" size={16} color="#e67e22" />
               {t('nav.finder')}
+            </NavLink>
+            <NavLink to="/calculator" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+              <Icon name="Calculator" size={15} color="#0a3d62" />
+              Calculator
             </NavLink>
             <NavLink to="/compare" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               {t('nav.compare')}

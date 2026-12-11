@@ -5,7 +5,7 @@ import SchemeCard from '../components/SchemeCard';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { SCHEMES_DATA } from '../data/schemesData';
-import { SOUTH_INDIA_STATES } from '../data/southIndiaStates';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
 
 export const HomePage = () => {
   const { t } = useLanguage();
@@ -32,7 +32,7 @@ export const HomePage = () => {
     }
   };
 
-  // 6 Featured Schemes (1 from each South Indian state + Central)
+  // 6 Featured Schemes across South India + Central
   const featuredSchemes = [
     SCHEMES_DATA.find(s => s.id === 'SCH-KA-001'), // Yuva Nidhi (KA)
     SCHEMES_DATA.find(s => s.id === 'SCH-TN-001'), // KMUT (TN)
@@ -42,13 +42,15 @@ export const HomePage = () => {
     SCHEMES_DATA.find(s => s.id === 'SCH-CEN-002'), // Ayushman Bharat (CEN)
   ].filter(Boolean);
 
+  const countByCat = (cat) => `${SCHEMES_DATA.filter(s => s.category === cat).length} Schemes`;
+
   const popularCategories = [
-    { id: 'Education', name: 'Education & Scholarships', icon: 'BookOpen', count: '8 Schemes' },
-    { id: 'Agriculture', name: 'Agriculture & Farmers', icon: 'Sparkles', count: '7 Schemes' },
-    { id: 'Healthcare', name: 'Healthcare & Insurance', icon: 'Heart', count: '5 Schemes' },
-    { id: 'Women Empowerment', name: 'Women Empowerment', icon: 'Award', count: '6 Schemes' },
-    { id: 'Housing', name: 'Housing & Shelter', icon: 'Landmark', count: '4 Schemes' },
-    { id: 'Employment', name: 'Employment & Skilling', icon: 'Users', count: '6 Schemes' },
+    { id: 'Education', name: 'Education & Scholarships', icon: 'BookOpen', count: countByCat('Education') },
+    { id: 'Agriculture', name: 'Agriculture & Farmers', icon: 'Sparkles', count: countByCat('Agriculture') },
+    { id: 'Healthcare', name: 'Healthcare & Insurance', icon: 'Heart', count: countByCat('Healthcare') },
+    { id: 'Women Empowerment', name: 'Women Empowerment', icon: 'Award', count: countByCat('Women Empowerment') },
+    { id: 'Housing', name: 'Housing & Shelter', icon: 'Landmark', count: countByCat('Housing') },
+    { id: 'Employment', name: 'Employment & Skilling', icon: 'Users', count: countByCat('Employment') },
   ];
 
   return (
@@ -61,7 +63,7 @@ export const HomePage = () => {
         <div className="container">
           <div className="hero-badge">
             <Icon name="Landmark" size={15} color="#b45309" />
-            <span>South India Unified Welfare Gateway</span>
+            <span>South India &amp; Central Unified Welfare Gateway</span>
           </div>
 
           <h1 className="hero-title">
@@ -93,12 +95,14 @@ export const HomePage = () => {
                   aria-label="Select State"
                 >
                   <option value="All">{t('allStates')}</option>
-                  <option value="Karnataka">Karnataka (ಕರ್ನಾಟಕ)</option>
-                  <option value="Kerala">Kerala (കേരളം)</option>
-                  <option value="Tamil Nadu">Tamil Nadu (தமிழ்நாடு)</option>
-                  <option value="Andhra Pradesh">Andhra Pradesh (ఆంధ్రప్రదేశ్)</option>
-                  <option value="Telangana">Telangana (తెలంగాణ)</option>
-                  <option value="Central">Central Schemes (ಕೇಂದ್ರ / மத்திய)</option>
+                  {ALL_INDIA_STATES.map(st => {
+                    const val = st.id === 'central' ? 'Central' : st.name;
+                    return (
+                      <option key={st.id} value={val}>
+                        {st.name} ({st.nativeName})
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 
@@ -113,7 +117,7 @@ export const HomePage = () => {
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
                 Quick Filter:
               </span>
-              {['Karnataka', 'Kerala', 'Tamil Nadu', 'Andhra Pradesh', 'Telangana', 'Central'].map(st => (
+              {['Karnataka', 'Kerala', 'Tamil Nadu', 'Andhra Pradesh', 'Telangana', 'Puducherry', 'Central'].map(st => (
                 <button
                   key={st}
                   type="button"
@@ -152,7 +156,7 @@ export const HomePage = () => {
                 <Icon name="Landmark" size={26} />
               </div>
               <div>
-                <div className="stat-value">36+</div>
+                <div className="stat-value">{SCHEMES_DATA.length}+</div>
                 <div className="stat-label">Verified Welfare Schemes</div>
               </div>
             </div>
@@ -162,8 +166,8 @@ export const HomePage = () => {
                 <Icon name="MapPin" size={26} />
               </div>
               <div>
-                <div className="stat-value">5 States + Central</div>
-                <div className="stat-label">South India Regional Coverage</div>
+                <div className="stat-value">South India + Central</div>
+                <div className="stat-label">6 States/UT &amp; Central Coverage</div>
               </div>
             </div>
 
@@ -190,18 +194,18 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Five South Indian States Cards Section */}
+      {/* South India & Central Cards Section */}
       <section className="states-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Welfare Schemes Across South India</h2>
+            <h2 className="section-title">Welfare Schemes Across South India &amp; Central</h2>
             <p className="section-desc">
-              Explore state-specific guarantees, direct benefit cash transfers (DBT), health insurance, and student support.
+              Explore state-specific guarantees, direct benefit cash transfers (DBT), health insurance, and student support across South India and Central Government.
             </p>
           </div>
 
           <div className="states-grid">
-            {SOUTH_INDIA_STATES.map((state) => (
+            {ALL_INDIA_STATES.map((state) => (
               <div key={state.id} className="state-spotlight-card">
                 <div className="state-card-header">
                   <div className="state-name-wrap">
@@ -261,7 +265,7 @@ export const HomePage = () => {
               </p>
             </div>
             <Link to="/schemes" className="btn btn-outline">
-              <span>View All 36 Schemes</span>
+              <span>View All {SCHEMES_DATA.length} Schemes</span>
               <Icon name="ArrowRight" size={15} />
             </Link>
           </div>
@@ -332,7 +336,7 @@ export const HomePage = () => {
               <div className="step-number">2</div>
               <h3 className="step-title">Get Matched Schemes</h3>
               <p className="step-desc">
-                Our eligibility algorithm filters 36+ verified schemes to show exact programs you qualify for with match scores.
+                Our eligibility algorithm filters {SCHEMES_DATA.length}+ verified schemes to show exact programs you qualify for with match scores.
               </p>
             </div>
 

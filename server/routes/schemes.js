@@ -113,15 +113,11 @@ router.post('/', (req, res) => {
 
     const schemes = readData('schemes.json');
     const statePrefixMap = {
-      'Karnataka': 'KA',
-      'Kerala': 'KL',
-      'Tamil Nadu': 'TN',
-      'Andhra Pradesh': 'AP',
-      'Telangana': 'TG',
-      'Central': 'CEN'
+      'Karnataka': 'KA', 'Kerala': 'KL', 'Tamil Nadu': 'TN', 'Andhra Pradesh': 'AP',
+      'Telangana': 'TG', 'Puducherry': 'PY', 'Central': 'CEN'
     };
-    const prefix = statePrefixMap[state] || 'GEN';
-    const newId = `SCH-${prefix}-${String(schemes.length + 1).padStart(3, '0')}`;
+    const prefix = statePrefixMap[state] || state.substring(0, 2).toUpperCase();
+    const newId = `SCH-${prefix}-${String(Date.now()).slice(-4)}`;
 
     const newScheme = {
       id: newId,
@@ -151,7 +147,9 @@ router.post('/', (req, res) => {
       officialWebsite,
       lastVerifiedDate: new Date().toISOString().split('T')[0],
       status: 'Active',
-      tags: [state.toLowerCase(), category.toLowerCase(), 'welfare']
+      tags: Array.isArray(req.body.tags) && req.body.tags.length > 0
+        ? req.body.tags
+        : [state.toLowerCase(), category.toLowerCase(), 'welfare']
     };
 
     schemes.unshift(newScheme);

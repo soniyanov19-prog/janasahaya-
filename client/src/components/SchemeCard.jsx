@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from './Icons';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
 
 export const SchemeCard = ({ scheme, isComparing, onToggleCompare }) => {
   const { t } = useLanguage();
@@ -11,15 +12,10 @@ export const SchemeCard = ({ scheme, isComparing, onToggleCompare }) => {
   const isSaved = savedSchemes.includes(scheme.id);
 
   const getStateColor = (state) => {
-    switch (state) {
-      case 'Karnataka': return '#e67e22';
-      case 'Kerala': return '#27ae60';
-      case 'Tamil Nadu': return '#2980b9';
-      case 'Andhra Pradesh': return '#8e44ad';
-      case 'Telangana': return '#d35400';
-      case 'Central': return '#0a3d62';
-      default: return '#0a3d62';
-    }
+    const found = ALL_INDIA_STATES.find(
+      st => st.name.toLowerCase() === state.toLowerCase() || (state === 'Central' && st.id === 'central')
+    );
+    return found ? found.color : '#0a3d62';
   };
 
   return (

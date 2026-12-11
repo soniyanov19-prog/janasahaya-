@@ -9,23 +9,12 @@ router.get('/', (req, res) => {
     const applications = readData('applications.json');
     const notifications = readData('notifications.json');
 
-    // State counts
-    const stateCounts = {
-      'Karnataka': 0,
-      'Kerala': 0,
-      'Tamil Nadu': 0,
-      'Andhra Pradesh': 0,
-      'Telangana': 0,
-      'Central': 0
-    };
-
-    // Category counts
+    // Dynamic State counts across South India + Central
+    const stateCounts = {};
     const categoryCounts = {};
 
     schemes.forEach(s => {
-      if (stateCounts[s.state] !== undefined) {
-        stateCounts[s.state]++;
-      }
+      stateCounts[s.state] = (stateCounts[s.state] || 0) + 1;
       categoryCounts[s.category] = (categoryCounts[s.category] || 0) + 1;
     });
 

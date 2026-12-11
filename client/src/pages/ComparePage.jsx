@@ -4,6 +4,7 @@ import Icon from '../components/Icons';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { SCHEMES_DATA } from '../data/schemesData';
+import { fetchLiveSchemes } from '../utils/schemesStore';
 
 export const ComparePage = () => {
   const { t } = useLanguage();
@@ -18,6 +19,10 @@ export const ComparePage = () => {
   const [selectedIds, setSelectedIds] = useState(initialIds.slice(0, 3));
   const [availableSchemes, setAvailableSchemes] = useState(SCHEMES_DATA);
   const [pickerScheme, setPickerScheme] = useState('');
+
+  useEffect(() => {
+    fetchLiveSchemes().then(setAvailableSchemes);
+  }, []);
 
   const comparedSchemes = selectedIds
     .map(id => availableSchemes.find(s => s.id === id))

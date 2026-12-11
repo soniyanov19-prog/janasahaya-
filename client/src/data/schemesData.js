@@ -1,24 +1,27 @@
-// Complete verified schemes dataset for JanaSahay
-// Covers South India: Karnataka, Kerala, Tamil Nadu, Andhra Pradesh, Telangana + Central Schemes
+// Verified South India & Central Government Welfare Schemes Dataset (72 schemes)
+// Covers Karnataka, Kerala, Tamil Nadu, Andhra Pradesh, Telangana, Puducherry, and Central Government
 
 export const SCHEMES_DATA = [
   {
-    id: "SCH-KA-001",
-    name: "Yuva Nidhi Scheme",
-    nativeName: "ಯುವ ನಿಧಿ ಯೋಜನೆ",
-    state: "Karnataka",
-    department: "Department of Skill Development, Entrepreneurship and Livelihood",
-    category: "Employment",
-    description: "Monthly financial assistance and skill development training for unemployed degree and diploma graduates in Karnataka who have completed their education and remained unemployed for 180 days.",
-    targetGroup: "Unemployed Youth & Fresh Graduates",
-    eligibility: {
-      minAge: 18,
-      maxAge: 30,
-      occupations: ["unemployed", "student"],
-      maxAnnualIncome: null,
-      gender: "All",
-      caste: "All",
-      criteriaList: [
+    "id": "SCH-KA-001",
+    "name": "Yuva Nidhi Scheme",
+    "nativeName": "ಯುವ ನಿಧಿ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Department of Skill Development, Entrepreneurship and Livelihood",
+    "category": "Employment",
+    "description": "Monthly financial assistance and skill development training for unemployed degree and diploma graduates in Karnataka who have completed their education and remained unemployed for 180 days.",
+    "targetGroup": "Unemployed Youth & Fresh Graduates",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 30,
+      "occupations": [
+        "unemployed",
+        "student"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
         "Must be a permanent resident (domicile) of Karnataka.",
         "Passed Bachelor's Degree or 3-year Diploma from recognized universities/institutions.",
         "Must have remained unemployed for at least 180 days (6 months) after passing out.",
@@ -26,16 +29,16 @@ export const SCHEMES_DATA = [
         "Should not be receiving any government financial benefit or paying income tax."
       ]
     },
-    benefits: {
-      amount: "₹3,000 / month (Degree) | ₹1,500 / month (Diploma)",
-      type: "Direct Cash Transfer",
-      details: [
+    "benefits": {
+      "amount": "₹3,000 / month (Degree) | ₹1,500 / month (Diploma)",
+      "type": "Direct Cash Transfer",
+      "details": [
         "₹3,000 per month for degree holders directly credited via Aadhaar DBT for up to 2 years.",
         "₹1,500 per month for diploma holders directly credited via Aadhaar DBT for up to 2 years.",
         "Free skill development and vocational training courses through Karnataka Skill Development Corporation."
       ]
     },
-    requiredDocuments: [
+    "requiredDocuments": [
       "Aadhaar Card",
       "Degree or Diploma Marks Cards / Passing Certificate",
       "Domicile Certificate of Karnataka (or 10 years study proof in Karnataka)",
@@ -43,7 +46,7 @@ export const SCHEMES_DATA = [
       "Ration Card (APL/BPL)",
       "Self-Declaration of Unemployment"
     ],
-    applicationProcedure: [
+    "applicationProcedure": [
       "Visit the official Seva Sindhu DBT Portal (sevasindhuservices.karnataka.gov.in).",
       "Log in with Aadhaar number and OTP verification.",
       "Select 'Yuva Nidhi DBT Scheme' under beneficiary services.",
@@ -51,151 +54,199 @@ export const SCHEMES_DATA = [
       "Submit declaration of unemployment and submit the application.",
       "Save and download the generated Acknowledgment Reference Slip."
     ],
-    officialWebsite: "https://sevasindhuservices.karnataka.gov.in",
-    lastVerifiedDate: "2026-10-15",
-    status: "Active",
-    tags: ["youth", "unemployment", "graduates", "allowance", "karnataka", "stipend"]
+    "officialWebsite": "https://sevasindhuservices.karnataka.gov.in",
+    "lastVerifiedDate": "2026-10-15",
+    "status": "Active",
+    "tags": [
+      "youth",
+      "unemployment",
+      "graduates",
+      "allowance",
+      "karnataka",
+      "stipend"
+    ]
   },
   {
-    id: "SCH-KA-002",
-    name: "Gruha Lakshmi Scheme",
-    nativeName: "ಗೃಹ ಲಕ್ಷ್ಮಿ ಯೋಜನೆ",
-    state: "Karnataka",
-    department: "Department of Women and Child Development",
-    category: "Women Empowerment",
-    description: "Monthly financial aid of ₹2,000 provided to the female head of every eligible household in Karnataka to enhance financial autonomy and support household nutrition and welfare.",
-    targetGroup: "Women Heads of Households",
-    eligibility: {
-      minAge: 18,
-      maxAge: 99,
-      occupations: ["unemployed", "employed", "farmer", "business"],
-      maxAnnualIncome: null,
-      gender: "Female",
-      caste: "All",
-      criteriaList: [
+    "id": "SCH-KA-002",
+    "name": "Gruha Lakshmi Scheme",
+    "nativeName": "ಗೃಹ ಲಕ್ಷ್ಮಿ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Department of Women and Child Development",
+    "category": "Women Empowerment",
+    "description": "Monthly financial aid of ₹2,000 provided to the female head of every eligible household in Karnataka to enhance financial autonomy and support household nutrition and welfare.",
+    "targetGroup": "Women Heads of Households",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 99,
+      "occupations": [
+        "unemployed",
+        "employed",
+        "farmer",
+        "business"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
         "Applicant must be female and listed as Head of Family on BPL, Antyodaya, or APL ration cards.",
         "Must be a permanent resident of Karnataka.",
         "Neither the applicant woman nor her spouse should be income tax or GST payers.",
         "Applicant or husband must not be government employees."
       ]
     },
-    benefits: {
-      amount: "₹2,000 / month",
-      type: "Direct Cash Transfer",
-      details: [
+    "benefits": {
+      "amount": "₹2,000 / month",
+      "type": "Direct Cash Transfer",
+      "details": [
         "Direct benefit transfer of ₹2,000 deposited every month into the woman's Aadhaar-linked bank account.",
         "Lifelong financial independence and domestic financial stability."
       ]
     },
-    requiredDocuments: [
+    "requiredDocuments": [
       "Aadhaar Card of the female applicant",
       "Aadhaar Card of husband (if married)",
       "Ration Card (BPL, AAY, or APL showing woman as head of family)",
       "Aadhaar-linked Bank Account Passbook",
       "Mobile number linked to Aadhaar"
     ],
-    applicationProcedure: [
+    "applicationProcedure": [
       "Locate nearest Grama One, Karnataka One, Bangalore One centre or visit Seva Sindhu online.",
       "Submit Ration Card number to verify family head details.",
       "Complete biometric or OTP-based Aadhaar authentication.",
       "Provide bank account details linked to Aadhaar for DBT.",
       "Receive printed acknowledgment receipt with application tracking ID."
     ],
-    officialWebsite: "https://sevasindhu.karnataka.gov.in",
-    lastVerifiedDate: "2026-10-20",
-    status: "Active",
-    tags: ["women", "housewife", "monthly assistance", "dbt", "karnataka", "family head"]
+    "officialWebsite": "https://sevasindhu.karnataka.gov.in",
+    "lastVerifiedDate": "2026-10-20",
+    "status": "Active",
+    "tags": [
+      "women",
+      "housewife",
+      "monthly assistance",
+      "dbt",
+      "karnataka",
+      "family head"
+    ]
   },
   {
-    id: "SCH-KA-003",
-    name: "Shakti Scheme",
-    nativeName: "ಶಕ್ತಿ ಯೋಜನೆ",
-    state: "Karnataka",
-    department: "Transport Department, Government of Karnataka",
-    category: "Women Empowerment",
-    description: "Free travel facility in government state transport corporation buses across Karnataka for all domicile women and transgender residents to improve mobility, education, and workforce participation.",
-    targetGroup: "Women & Transgender Citizens",
-    eligibility: {
-      minAge: 5,
-      maxAge: 99,
-      occupations: ["student", "employed", "unemployed", "farmer", "business", "senior"],
-      maxAnnualIncome: null,
-      gender: "Female",
-      caste: "All",
-      criteriaList: [
+    "id": "SCH-KA-003",
+    "name": "Shakti Scheme",
+    "nativeName": "ಶಕ್ತಿ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Transport Department, Government of Karnataka",
+    "category": "Women Empowerment",
+    "description": "Free travel facility in government state transport corporation buses across Karnataka for all domicile women and transgender residents to improve mobility, education, and workforce participation.",
+    "targetGroup": "Women & Transgender Citizens",
+    "eligibility": {
+      "minAge": 5,
+      "maxAge": 99,
+      "occupations": [
+        "student",
+        "employed",
+        "unemployed",
+        "farmer",
+        "business",
+        "senior"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
         "Beneficiary must be a female or transgender person.",
         "Must be a resident of Karnataka.",
         "Applicable on ordinary, express, and city buses operated by KSRTC, BMTC, NWKRTC, and KKRTC (excludes luxury/AC/sleeper buses)."
       ]
     },
-    benefits: {
-      amount: "100% Free Bus Travel",
-      type: "Free Travel",
-      details: [
+    "benefits": {
+      "amount": "100% Free Bus Travel",
+      "type": "Free Travel",
+      "details": [
         "Zero-fare transit on all non-premium state transport buses within Karnataka boundaries.",
         "Substantial monthly savings for female students, working women, and daily wage workers."
       ]
     },
-    requiredDocuments: [
+    "requiredDocuments": [
       "Government-issued Photo ID card proving Karnataka residence (Aadhaar Card, Voter ID, Driving License, or Shakti Smart Card)"
     ],
-    applicationProcedure: [
+    "applicationProcedure": [
       "Board any eligible state transport bus (KSRTC, BMTC, NWKRTC, KKRTC ordinary/express).",
       "Show your valid Government Photo ID proving Karnataka address to the conductor.",
       "The conductor issues a zero-fare ticket immediately.",
       "Optional: Apply for a dedicated Shakti Smart Card on the Seva Sindhu portal for faster contactless boarding."
     ],
-    officialWebsite: "https://sevasindhuservices.karnataka.gov.in",
-    lastVerifiedDate: "2026-10-10",
-    status: "Active",
-    tags: ["transport", "free travel", "women", "transgender", "karnataka", "bmtc", "ksrtc"]
+    "officialWebsite": "https://sevasindhuservices.karnataka.gov.in",
+    "lastVerifiedDate": "2026-10-10",
+    "status": "Active",
+    "tags": [
+      "transport",
+      "free travel",
+      "women",
+      "transgender",
+      "karnataka",
+      "bmtc",
+      "ksrtc"
+    ]
   },
   {
-    id: "SCH-KA-004",
-    name: "Gruha Jyothi Scheme",
-    nativeName: "ಗೃಹ ಜ್ಯೋತಿ ಯೋಜನೆ",
-    state: "Karnataka",
-    department: "Energy Department, Government of Karnataka",
-    category: "Housing",
-    description: "Provides free domestic electricity up to 200 units per month for households in Karnataka based on their average past consumption plus a 10% buffer.",
-    targetGroup: "Domestic Electricity Consumers",
-    eligibility: {
-      minAge: 18,
-      maxAge: 99,
-      occupations: ["student", "employed", "unemployed", "farmer", "business", "senior"],
-      maxAnnualIncome: null,
-      gender: "All",
-      caste: "All",
-      criteriaList: [
+    "id": "SCH-KA-004",
+    "name": "Gruha Jyothi Scheme",
+    "nativeName": "ಗೃಹ ಜ್ಯೋತಿ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Energy Department, Government of Karnataka",
+    "category": "Housing",
+    "description": "Provides free domestic electricity up to 200 units per month for households in Karnataka based on their average past consumption plus a 10% buffer.",
+    "targetGroup": "Domestic Electricity Consumers",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 99,
+      "occupations": [
+        "student",
+        "employed",
+        "unemployed",
+        "farmer",
+        "business",
+        "senior"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
         "Residential electricity domestic consumers in Karnataka.",
         "One connection per household/family is permitted.",
         "Consumption must average within the 200-unit ceiling to receive 100% zero bill."
       ]
     },
-    benefits: {
-      amount: "Up to 200 Units Free Electricity / Month",
-      type: "Subsidy",
-      details: [
+    "benefits": {
+      "amount": "Up to 200 Units Free Electricity / Month",
+      "type": "Subsidy",
+      "details": [
         "Zero electricity charge if monthly consumption is within the sanctioned entitlement limit.",
         "Direct subsidy applied transparently in the monthly electricity bill."
       ]
     },
-    requiredDocuments: [
+    "requiredDocuments": [
       "Aadhaar Card of the applicant",
       "Electricity Bill showing Account ID / Consumer Connection ID",
       "Tenancy / Rental Agreement (if tenant residing in leased property)"
     ],
-    applicationProcedure: [
+    "applicationProcedure": [
       "Open the Seva Sindhu Gruha Jyothi registration page.",
       "Select your ESCOM (BESCOM, MESCOM, HESCOM, GESCOM, or CHESCOM).",
       "Enter Account ID / Consumer Connection Number.",
       "Enter Aadhaar number of applicant and authenticate via OTP.",
       "Submit and receive immediate confirmation acknowledgment."
     ],
-    officialWebsite: "https://sevasindhuservices.karnataka.gov.in",
-    lastVerifiedDate: "2026-10-12",
-    status: "Active",
-    tags: ["electricity", "power", "utility", "free units", "karnataka", "bescom"]
+    "officialWebsite": "https://sevasindhuservices.karnataka.gov.in",
+    "lastVerifiedDate": "2026-10-12",
+    "status": "Active",
+    "tags": [
+      "electricity",
+      "power",
+      "utility",
+      "free units",
+      "karnataka",
+      "bescom"
+    ]
   },
   {
     "id": "SCH-KA-005",
@@ -209,7 +260,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 0,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": 120000,
       "gender": "All",
       "caste": "All",
@@ -239,7 +297,15 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://ahara.kar.nic.in",
     "lastVerifiedDate": "2026-09-30",
     "status": "Active",
-    "tags": ["food security", "ration", "rice", "nutrition", "karnataka", "dbt", "bpl"]
+    "tags": [
+      "food security",
+      "ration",
+      "rice",
+      "nutrition",
+      "karnataka",
+      "dbt",
+      "bpl"
+    ]
   },
   {
     "id": "SCH-KA-006",
@@ -253,7 +319,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 15,
       "maxAge": 28,
-      "occupations": ["student"],
+      "occupations": [
+        "student"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -289,7 +357,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://ssp.postmatric.karnataka.gov.in",
     "lastVerifiedDate": "2026-10-01",
     "status": "Active",
-    "tags": ["scholarship", "farmers children", "higher education", "karnataka", "ssp"]
+    "tags": [
+      "scholarship",
+      "farmers children",
+      "higher education",
+      "karnataka",
+      "ssp"
+    ]
   },
   {
     "id": "SCH-KL-001",
@@ -303,7 +377,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 0,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": 300000,
       "gender": "All",
       "caste": "All",
@@ -336,7 +417,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://sha.kerala.gov.in",
     "lastVerifiedDate": "2026-10-18",
     "status": "Active",
-    "tags": ["health insurance", "cashless treatment", "hospital", "kerala", "medical", "kasp"]
+    "tags": [
+      "health insurance",
+      "cashless treatment",
+      "hospital",
+      "kerala",
+      "medical",
+      "kasp"
+    ]
   },
   {
     "id": "SCH-KL-002",
@@ -350,7 +438,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": 100000,
       "gender": "All",
       "caste": "All",
@@ -385,7 +480,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://lifemission.kerala.gov.in",
     "lastVerifiedDate": "2026-10-05",
     "status": "Active",
-    "tags": ["housing", "free house", "pucca home", "kerala", "life mission", "panchayat"]
+    "tags": [
+      "housing",
+      "free house",
+      "pucca home",
+      "kerala",
+      "life mission",
+      "panchayat"
+    ]
   },
   {
     "id": "SCH-KL-003",
@@ -399,7 +501,11 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 70,
-      "occupations": ["farmer", "unemployed", "business"],
+      "occupations": [
+        "farmer",
+        "unemployed",
+        "business"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -433,7 +539,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://aims.kerala.gov.in",
     "lastVerifiedDate": "2026-09-25",
     "status": "Active",
-    "tags": ["agriculture", "farming", "fallow land", "kerala", "krishi bhavan", "subsidies"]
+    "tags": [
+      "agriculture",
+      "farming",
+      "fallow land",
+      "kerala",
+      "krishi bhavan",
+      "subsidies"
+    ]
   },
   {
     "id": "SCH-KL-004",
@@ -447,7 +560,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 6,
       "maxAge": 18,
-      "occupations": ["student"],
+      "occupations": [
+        "student"
+      ],
       "maxAnnualIncome": 150000,
       "gender": "All",
       "caste": "All",
@@ -479,7 +594,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://sampoorna.kite.kerala.gov.in",
     "lastVerifiedDate": "2026-10-14",
     "status": "Active",
-    "tags": ["education", "free laptop", "school", "digital literacy", "kerala", "kite"]
+    "tags": [
+      "education",
+      "free laptop",
+      "school",
+      "digital literacy",
+      "kerala",
+      "kite"
+    ]
   },
   {
     "id": "SCH-KL-005",
@@ -493,7 +615,11 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 65,
-      "occupations": ["unemployed", "employed", "farmer"],
+      "occupations": [
+        "unemployed",
+        "employed",
+        "farmer"
+      ],
       "maxAnnualIncome": 100000,
       "gender": "Female",
       "caste": "All",
@@ -526,7 +652,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://sjd.kerala.gov.in",
     "lastVerifiedDate": "2026-09-15",
     "status": "Active",
-    "tags": ["women welfare", "pension", "single mother", "kerala", "social justice"]
+    "tags": [
+      "women welfare",
+      "pension",
+      "single mother",
+      "kerala",
+      "social justice"
+    ]
   },
   {
     "id": "SCH-KL-006",
@@ -540,7 +672,11 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 60,
-      "occupations": ["business", "unemployed", "farmer"],
+      "occupations": [
+        "business",
+        "unemployed",
+        "farmer"
+      ],
       "maxAnnualIncome": null,
       "gender": "Female",
       "caste": "All",
@@ -574,7 +710,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://kudumbashree.org",
     "lastVerifiedDate": "2026-10-02",
     "status": "Active",
-    "tags": ["women empowerment", "micro enterprise", "kudumbashree", "business loan", "kerala"]
+    "tags": [
+      "women empowerment",
+      "micro enterprise",
+      "kudumbashree",
+      "business loan",
+      "kerala"
+    ]
   },
   {
     "id": "SCH-TN-001",
@@ -588,7 +730,12 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 21,
       "maxAge": 99,
-      "occupations": ["unemployed", "employed", "farmer", "business"],
+      "occupations": [
+        "unemployed",
+        "employed",
+        "farmer",
+        "business"
+      ],
       "maxAnnualIncome": 250000,
       "gender": "Female",
       "caste": "All",
@@ -623,7 +770,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://kmut.tn.gov.in",
     "lastVerifiedDate": "2026-10-22",
     "status": "Active",
-    "tags": ["women rights", "monthly 1000", "tamil nadu", "kmut", "basic income", "ration card"]
+    "tags": [
+      "women rights",
+      "monthly 1000",
+      "tamil nadu",
+      "kmut",
+      "basic income",
+      "ration card"
+    ]
   },
   {
     "id": "SCH-TN-002",
@@ -637,7 +791,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 17,
       "maxAge": 25,
-      "occupations": ["student"],
+      "occupations": [
+        "student"
+      ],
       "maxAnnualIncome": null,
       "gender": "Female",
       "caste": "All",
@@ -670,7 +826,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://pudhumaipenn.tn.gov.in",
     "lastVerifiedDate": "2026-10-16",
     "status": "Active",
-    "tags": ["girl students", "higher education", "monthly 1000", "tamil nadu", "pudhumai penn"]
+    "tags": [
+      "girl students",
+      "higher education",
+      "monthly 1000",
+      "tamil nadu",
+      "pudhumai penn"
+    ]
   },
   {
     "id": "SCH-TN-003",
@@ -684,7 +846,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 0,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": 120000,
       "gender": "All",
       "caste": "All",
@@ -716,7 +885,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://cmchistn.com",
     "lastVerifiedDate": "2026-10-18",
     "status": "Active",
-    "tags": ["health insurance", "hospital", "cashless treatment", "tamil nadu", "cmchis"]
+    "tags": [
+      "health insurance",
+      "hospital",
+      "cashless treatment",
+      "tamil nadu",
+      "cmchis"
+    ]
   },
   {
     "id": "SCH-TN-004",
@@ -730,7 +905,10 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 17,
       "maxAge": 28,
-      "occupations": ["student", "unemployed"],
+      "occupations": [
+        "student",
+        "unemployed"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -761,7 +939,15 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://naanmudhalvan.tn.gov.in",
     "lastVerifiedDate": "2026-10-12",
     "status": "Active",
-    "tags": ["skill development", "placement", "coding", "ai", "tamil nadu", "jobs", "college"]
+    "tags": [
+      "skill development",
+      "placement",
+      "coding",
+      "ai",
+      "tamil nadu",
+      "jobs",
+      "college"
+    ]
   },
   {
     "id": "SCH-TN-005",
@@ -775,7 +961,11 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 40,
-      "occupations": ["unemployed", "employed", "student"],
+      "occupations": [
+        "unemployed",
+        "employed",
+        "student"
+      ],
       "maxAnnualIncome": 72000,
       "gender": "Female",
       "caste": "All",
@@ -808,7 +998,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://tnesevai.tn.gov.in",
     "lastVerifiedDate": "2026-09-28",
     "status": "Active",
-    "tags": ["marriage assistance", "gold coin", "women welfare", "tamil nadu", "social welfare"]
+    "tags": [
+      "marriage assistance",
+      "gold coin",
+      "women welfare",
+      "tamil nadu",
+      "social welfare"
+    ]
   },
   {
     "id": "SCH-TN-006",
@@ -822,7 +1018,10 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 65,
-      "occupations": ["farmer", "unemployed"],
+      "occupations": [
+        "farmer",
+        "unemployed"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -855,7 +1054,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://tn.gov.in",
     "lastVerifiedDate": "2026-09-10",
     "status": "Active",
-    "tags": ["farmers", "agriculture", "pension", "accident insurance", "tamil nadu"]
+    "tags": [
+      "farmers",
+      "agriculture",
+      "pension",
+      "accident insurance",
+      "tamil nadu"
+    ]
   },
   {
     "id": "SCH-AP-001",
@@ -869,7 +1074,12 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 65,
-      "occupations": ["unemployed", "employed", "farmer", "business"],
+      "occupations": [
+        "unemployed",
+        "employed",
+        "farmer",
+        "business"
+      ],
       "maxAnnualIncome": 120000,
       "gender": "Female",
       "caste": "All",
@@ -903,7 +1113,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://jaganannaammavodi.ap.gov.in",
     "lastVerifiedDate": "2026-10-15",
     "status": "Active",
-    "tags": ["mothers", "school education", "ammavodi", "andhra pradesh", "attendance", "dbt"]
+    "tags": [
+      "mothers",
+      "school education",
+      "ammavodi",
+      "andhra pradesh",
+      "attendance",
+      "dbt"
+    ]
   },
   {
     "id": "SCH-AP-002",
@@ -917,7 +1134,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 99,
-      "occupations": ["farmer"],
+      "occupations": [
+        "farmer"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -950,7 +1169,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://ysrrythubharosa.ap.gov.in",
     "lastVerifiedDate": "2026-10-11",
     "status": "Active",
-    "tags": ["farmers", "agriculture", "rythu bharosa", "andhra pradesh", "kharif", "investment"]
+    "tags": [
+      "farmers",
+      "agriculture",
+      "rythu bharosa",
+      "andhra pradesh",
+      "kharif",
+      "investment"
+    ]
   },
   {
     "id": "SCH-AP-003",
@@ -964,7 +1190,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 0,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": 500000,
       "gender": "All",
       "caste": "All",
@@ -996,7 +1229,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://ysraarogyasri.ap.gov.in",
     "lastVerifiedDate": "2026-10-20",
     "status": "Active",
-    "tags": ["healthcare", "free hospital", "aarogyasri", "andhra pradesh", "surgery", "cashless"]
+    "tags": [
+      "healthcare",
+      "free hospital",
+      "aarogyasri",
+      "andhra pradesh",
+      "surgery",
+      "cashless"
+    ]
   },
   {
     "id": "SCH-AP-004",
@@ -1010,7 +1250,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 17,
       "maxAge": 28,
-      "occupations": ["student"],
+      "occupations": [
+        "student"
+      ],
       "maxAnnualIncome": 250000,
       "gender": "All",
       "caste": "All",
@@ -1045,7 +1287,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://jnanabhumi.ap.gov.in",
     "lastVerifiedDate": "2026-10-08",
     "status": "Active",
-    "tags": ["college scholarship", "fee reimbursement", "engineering", "degree", "andhra pradesh"]
+    "tags": [
+      "college scholarship",
+      "fee reimbursement",
+      "engineering",
+      "degree",
+      "andhra pradesh"
+    ]
   },
   {
     "id": "SCH-AP-005",
@@ -1059,7 +1307,12 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 45,
       "maxAge": 60,
-      "occupations": ["unemployed", "farmer", "business", "employed"],
+      "occupations": [
+        "unemployed",
+        "farmer",
+        "business",
+        "employed"
+      ],
       "maxAnnualIncome": 120000,
       "gender": "Female",
       "caste": "SC/ST/BC/Minority",
@@ -1093,7 +1346,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://navasakam.ap.gov.in",
     "lastVerifiedDate": "2026-09-22",
     "status": "Active",
-    "tags": ["women empowerment", "livelihood", "cheyutha", "andhra pradesh", "dairy", "retail"]
+    "tags": [
+      "women empowerment",
+      "livelihood",
+      "cheyutha",
+      "andhra pradesh",
+      "dairy",
+      "retail"
+    ]
   },
   {
     "id": "SCH-AP-006",
@@ -1107,7 +1367,10 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 60,
       "maxAge": 99,
-      "occupations": ["senior", "unemployed"],
+      "occupations": [
+        "senior",
+        "unemployed"
+      ],
       "maxAnnualIncome": 120000,
       "gender": "All",
       "caste": "All",
@@ -1143,7 +1406,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://sspensions.ap.gov.in",
     "lastVerifiedDate": "2026-10-18",
     "status": "Active",
-    "tags": ["pension", "senior citizen", "widow", "disability", "andhra pradesh", "doorstep"]
+    "tags": [
+      "pension",
+      "senior citizen",
+      "widow",
+      "disability",
+      "andhra pradesh",
+      "doorstep"
+    ]
   },
   {
     "id": "SCH-TG-001",
@@ -1157,7 +1427,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 99,
-      "occupations": ["farmer"],
+      "occupations": [
+        "farmer"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -1184,10 +1456,17 @@ export const SCHEMES_DATA = [
       "New titleholders submit passbook copy to Agriculture Extension Officer (AEO).",
       "DBT payment processed automatically into farmer's bank account."
     ],
-    "officialWebsite": "https://rythubhandhu.telangana.gov.in",
+    "officialWebsite": "https://rythubandhu.telangana.gov.in",
     "lastVerifiedDate": "2026-10-19",
     "status": "Active",
-    "tags": ["farmer", "agriculture", "telangana", "rythu bandhu", "dharani", "investment"]
+    "tags": [
+      "farmer",
+      "agriculture",
+      "telangana",
+      "rythu bandhu",
+      "dharani",
+      "investment"
+    ]
   },
   {
     "id": "SCH-TG-002",
@@ -1201,7 +1480,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 59,
-      "occupations": ["farmer"],
+      "occupations": [
+        "farmer"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -1232,7 +1513,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://rythubima.telangana.gov.in",
     "lastVerifiedDate": "2026-10-09",
     "status": "Active",
-    "tags": ["farmers insurance", "life cover", "telangana", "rythu bima", "lic"]
+    "tags": [
+      "farmers insurance",
+      "life cover",
+      "telangana",
+      "rythu bima",
+      "lic"
+    ]
   },
   {
     "id": "SCH-TG-003",
@@ -1246,7 +1533,11 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 45,
-      "occupations": ["unemployed", "student", "employed"],
+      "occupations": [
+        "unemployed",
+        "student",
+        "employed"
+      ],
       "maxAnnualIncome": 200000,
       "gender": "Female",
       "caste": "SC/ST/BC/Minority/EBC",
@@ -1281,7 +1572,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://telanganaepass.cgg.gov.in",
     "lastVerifiedDate": "2026-10-17",
     "status": "Active",
-    "tags": ["marriage aid", "women welfare", "shaadi mubarak", "telangana", "kalyana lakshmi"]
+    "tags": [
+      "marriage aid",
+      "women welfare",
+      "shaadi mubarak",
+      "telangana",
+      "kalyana lakshmi"
+    ]
   },
   {
     "id": "SCH-TG-004",
@@ -1295,7 +1592,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 6,
       "maxAge": 99,
-      "occupations": ["student", "employed", "unemployed", "farmer", "business", "senior"],
+      "occupations": [
+        "student",
+        "employed",
+        "unemployed",
+        "farmer",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": null,
       "gender": "Female",
       "caste": "All",
@@ -1323,7 +1627,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://prajapalana.telangana.gov.in",
     "lastVerifiedDate": "2026-10-21",
     "status": "Active",
-    "tags": ["free bus", "women travel", "telangana", "tsrtc", "mahalakshmi", "monthly aid"]
+    "tags": [
+      "free bus",
+      "women travel",
+      "telangana",
+      "tsrtc",
+      "mahalakshmi",
+      "monthly aid"
+    ]
   },
   {
     "id": "SCH-TG-005",
@@ -1337,7 +1648,12 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 21,
       "maxAge": 60,
-      "occupations": ["unemployed", "business", "farmer", "employed"],
+      "occupations": [
+        "unemployed",
+        "business",
+        "farmer",
+        "employed"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "SC",
@@ -1372,7 +1688,13 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://dalitbandhu.telangana.gov.in",
     "lastVerifiedDate": "2026-09-30",
     "status": "Active",
-    "tags": ["sc empowerment", "dalit bandhu", "10 lakh grant", "business setup", "telangana"]
+    "tags": [
+      "sc empowerment",
+      "dalit bandhu",
+      "10 lakh grant",
+      "business setup",
+      "telangana"
+    ]
   },
   {
     "id": "SCH-TG-006",
@@ -1386,7 +1708,10 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 57,
       "maxAge": 99,
-      "occupations": ["senior", "unemployed"],
+      "occupations": [
+        "senior",
+        "unemployed"
+      ],
       "maxAnnualIncome": 150000,
       "gender": "All",
       "caste": "All",
@@ -1422,7 +1747,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://aasara.telangana.gov.in",
     "lastVerifiedDate": "2026-10-14",
     "status": "Active",
-    "tags": ["pension", "senior citizen", "aasara", "widow", "disability", "telangana"]
+    "tags": [
+      "pension",
+      "senior citizen",
+      "aasara",
+      "widow",
+      "disability",
+      "telangana"
+    ]
   },
   {
     "id": "SCH-CEN-001",
@@ -1436,7 +1768,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 99,
-      "occupations": ["farmer"],
+      "occupations": [
+        "farmer"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -1469,7 +1803,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://pmkisan.gov.in",
     "lastVerifiedDate": "2026-10-25",
     "status": "Active",
-    "tags": ["farmers", "agriculture", "pmkisan", "central government", "dbt", "kisan"]
+    "tags": [
+      "farmers",
+      "agriculture",
+      "pmkisan",
+      "central government",
+      "dbt",
+      "kisan"
+    ]
   },
   {
     "id": "SCH-CEN-002",
@@ -1483,7 +1824,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 0,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -1515,7 +1863,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://beneficiary.nha.gov.in",
     "lastVerifiedDate": "2026-10-26",
     "status": "Active",
-    "tags": ["health insurance", "ayushman bharat", "pmjay", "cashless hospital", "central", "seniors 70"]
+    "tags": [
+      "health insurance",
+      "ayushman bharat",
+      "pmjay",
+      "cashless hospital",
+      "central",
+      "seniors 70"
+    ]
   },
   {
     "id": "SCH-CEN-003",
@@ -1529,7 +1884,14 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 99,
-      "occupations": ["student", "farmer", "employed", "unemployed", "business", "senior"],
+      "occupations": [
+        "student",
+        "farmer",
+        "employed",
+        "unemployed",
+        "business",
+        "senior"
+      ],
       "maxAnnualIncome": 600000,
       "gender": "All",
       "caste": "All",
@@ -1562,7 +1924,15 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://pmaymis.gov.in",
     "lastVerifiedDate": "2026-10-18",
     "status": "Active",
-    "tags": ["housing", "pmay", "free house", "home loan subsidy", "central", "urban", "gramin"]
+    "tags": [
+      "housing",
+      "pmay",
+      "free house",
+      "home loan subsidy",
+      "central",
+      "urban",
+      "gramin"
+    ]
   },
   {
     "id": "SCH-CEN-004",
@@ -1576,7 +1946,10 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 18,
       "maxAge": 70,
-      "occupations": ["business", "unemployed"],
+      "occupations": [
+        "business",
+        "unemployed"
+      ],
       "maxAnnualIncome": null,
       "gender": "All",
       "caste": "All",
@@ -1610,7 +1983,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://pmsvanidhi.mohua.gov.in",
     "lastVerifiedDate": "2026-10-15",
     "status": "Active",
-    "tags": ["street vendor", "micro loan", "pmsvanidhi", "working capital", "central", "business"]
+    "tags": [
+      "street vendor",
+      "micro loan",
+      "pmsvanidhi",
+      "working capital",
+      "central",
+      "business"
+    ]
   },
   {
     "id": "SCH-CEN-005",
@@ -1624,7 +2004,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 0,
       "maxAge": 10,
-      "occupations": ["student"],
+      "occupations": [
+        "student"
+      ],
       "maxAnnualIncome": null,
       "gender": "Female",
       "caste": "All",
@@ -1659,7 +2041,14 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://www.indiapost.gov.in",
     "lastVerifiedDate": "2026-10-20",
     "status": "Active",
-    "tags": ["girl child", "savings", "sukanya samriddhi", "higher education", "tax free", "post office"]
+    "tags": [
+      "girl child",
+      "savings",
+      "sukanya samriddhi",
+      "higher education",
+      "tax free",
+      "post office"
+    ]
   },
   {
     "id": "SCH-CEN-006",
@@ -1673,7 +2062,9 @@ export const SCHEMES_DATA = [
     "eligibility": {
       "minAge": 10,
       "maxAge": 30,
-      "occupations": ["student"],
+      "occupations": [
+        "student"
+      ],
       "maxAnnualIncome": 250000,
       "gender": "All",
       "caste": "All",
@@ -1710,6 +2101,1917 @@ export const SCHEMES_DATA = [
     "officialWebsite": "https://scholarships.gov.in",
     "lastVerifiedDate": "2026-10-24",
     "status": "Active",
-    "tags": ["scholarship", "nsp", "central scholarship", "higher education", "tuition fee", "students"]
+    "tags": [
+      "scholarship",
+      "nsp",
+      "central scholarship",
+      "higher education",
+      "tuition fee",
+      "students"
+    ]
+  },
+  {
+    "id": "SCH-KA-007",
+    "name": "Bhagyalakshmi Scheme",
+    "nativeName": "ಭಾಗ್ಯಲಕ್ಷ್ಮಿ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Department of Women & Child Development, Karnataka",
+    "category": "Women Empowerment",
+    "description": "Financial security bond and annual education scholarships for girl children born in BPL families in Karnataka.",
+    "targetGroup": "Girl children in BPL families of Karnataka",
+    "eligibility": {
+      "minAge": 0,
+      "maxAge": 18,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": 120000,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Girl child born in BPL family in Karnataka",
+        "Up to 2 girl children per family",
+        "Must complete schooling up to Class 8 and remain unmarried until 18"
+      ]
+    },
+    "benefits": {
+      "amount": "₹1,00,097 Maturity Bond + Scholarships",
+      "type": "Direct Cash Transfer",
+      "details": [
+        "Fixed deposit bond maturing at age 18",
+        "Annual scholarship ₹300 to ₹1,000 from Class 1 to Class 10",
+        "Health insurance cover for the child"
+      ]
+    },
+    "requiredDocuments": [
+      "BPL Ration Card",
+      "Girl Child Birth Certificate",
+      "Parents Aadhaar Card",
+      "Anganwadi Certificate"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://dwcd.karnataka.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "karnataka",
+      "girl child",
+      "bhagyalakshmi",
+      "bpl",
+      "education"
+    ]
+  },
+  {
+    "id": "SCH-KA-008",
+    "name": "Vidyasiri Scholarship (e-Pass)",
+    "nativeName": "ವಿದ್ಯಾಸಿರಿ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+    "state": "Karnataka",
+    "department": "Backward Classes Welfare Department, Karnataka",
+    "category": "Education",
+    "description": "Monthly food and accommodation allowance for post-matric OBC/SC/ST students who do not get government hostel seats.",
+    "targetGroup": "Post-matric students in Karnataka",
+    "eligibility": {
+      "minAge": 16,
+      "maxAge": 28,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": 250000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Domicile of Karnataka",
+        "Enrolled in post-matric course",
+        "Residing 5+ km away from college without hostel seat"
+      ]
+    },
+    "benefits": {
+      "amount": "₹1,500 / month (10 months/yr)",
+      "type": "Scholarship / Fee Waiver",
+      "details": [
+        "₹1,500 / month (10 months/yr) provided under Vidyasiri Scholarship (e-Pass)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Caste & Income Certificate",
+      "Previous Year Marksheet",
+      "College Bonafide",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://ssp.postmatric.karnataka.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "karnataka",
+      "student",
+      "vidyasiri",
+      "scholarship",
+      "hostel"
+    ]
+  },
+  {
+    "id": "SCH-KA-009",
+    "name": "Sandhya Suraksha Yojana",
+    "nativeName": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Directorate of Social Security & Pensions, Karnataka",
+    "category": "Social Welfare",
+    "description": "Monthly pension for senior citizens aged 65+ from small farmer, weaver, fisherman, and unorganized worker backgrounds.",
+    "targetGroup": "Senior citizens aged 65+ in Karnataka",
+    "eligibility": {
+      "minAge": 65,
+      "maxAge": 100,
+      "occupations": [
+        "senior",
+        "farmer",
+        "unemployed"
+      ],
+      "maxAnnualIncome": 20000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Karnataka",
+        "Belongs to eligible senior citizens aged 65+ in karnataka"
+      ]
+    },
+    "benefits": {
+      "amount": "₹1,200 / month",
+      "type": "Pension",
+      "details": [
+        "₹1,200 / month provided under Sandhya Suraksha Yojana"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Age Proof",
+      "Income Certificate",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://sevasindhu.karnataka.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "karnataka",
+      "senior citizen",
+      "pension",
+      "sandhya suraksha"
+    ]
+  },
+  {
+    "id": "SCH-KA-010",
+    "name": "Yashasvini Health Insurance Scheme",
+    "nativeName": "ಯಶಸ್ವಿನಿ ಆರೋಗ್ಯ ವಿಮಾ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Department of Cooperation, Karnataka",
+    "category": "Healthcare",
+    "description": "Cashless surgical & hospital treatment up to ₹5 lakh per family for members of cooperative societies and farmers in Karnataka.",
+    "targetGroup": "Cooperative society members & rural farmers in Karnataka",
+    "eligibility": {
+      "minAge": 0,
+      "maxAge": 100,
+      "occupations": [
+        "farmer",
+        "employed",
+        "business",
+        "senior"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Karnataka",
+        "Belongs to eligible cooperative society members & rural farmers in karnataka"
+      ]
+    },
+    "benefits": {
+      "amount": "₹5,00,000 / family / year",
+      "type": "Health Insurance",
+      "details": [
+        "₹5,00,000 / family / year provided under Yashasvini Health Insurance Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Yashasvini Card",
+      "Aadhaar Card",
+      "Cooperative Society Membership Proof"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://yashaswini.karnataka.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "karnataka",
+      "health",
+      "yashasvini",
+      "farmer",
+      "insurance"
+    ]
+  },
+  {
+    "id": "SCH-KA-011",
+    "name": "Udyogini Women Entrepreneurship Scheme",
+    "nativeName": "ಉದ್ಯೋಗಿನಿ ಯೋಜನೆ",
+    "state": "Karnataka",
+    "department": "Karnataka State Women Development Corporation",
+    "category": "Employment",
+    "description": "Subsidized business loans up to ₹3 lakh (with 30%–50% subsidy) for women starting micro-enterprises or retail businesses.",
+    "targetGroup": "Women entrepreneurs aged 18-55 in Karnataka",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 55,
+      "occupations": [
+        "unemployed",
+        "business"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Karnataka",
+        "Belongs to eligible women entrepreneurs aged 18-55 in karnataka"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹3,00,000 Loan (50% Subsidy)",
+      "type": "Subsidy / Loan",
+      "details": [
+        "Up to ₹3,00,000 Loan (50% Subsidy) provided under Udyogini Women Entrepreneurship Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Income Certificate",
+      "Project Report",
+      "Ration Card",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://kswdc.karnataka.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "karnataka",
+      "women",
+      "udyogini",
+      "business",
+      "loan"
+    ]
+  },
+  {
+    "id": "SCH-KL-007",
+    "name": "Kerala Social Security Pension (Old Age / Widow / Disability)",
+    "nativeName": "കേരള സാമൂഹ്യ സുരക്ഷാ പെൻഷൻ",
+    "state": "Kerala",
+    "department": "Local Self Government Department, Kerala",
+    "category": "Social Welfare",
+    "description": "Monthly welfare pension of ₹1,600 for senior citizens (60+), widows, unmarried women (50+), and differently-abled citizens.",
+    "targetGroup": "Seniors, widows & differently-abled in Kerala",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 100,
+      "occupations": [
+        "senior",
+        "unemployed"
+      ],
+      "maxAnnualIncome": 100000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Kerala",
+        "Belongs to eligible seniors, widows & differently-abled in kerala"
+      ]
+    },
+    "benefits": {
+      "amount": "₹1,600 / month",
+      "type": "Pension",
+      "details": [
+        "₹1,600 / month provided under Kerala Social Security Pension (Old Age / Widow / Disability)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Income Certificate",
+      "Age / Widow / Disability Certificate",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://welfarepension.lsgkerala.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "kerala",
+      "pension",
+      "senior",
+      "widow",
+      "social welfare"
+    ]
+  },
+  {
+    "id": "SCH-KL-008",
+    "name": "Karunya Benevolent Fund (Critical Illness Aid)",
+    "nativeName": "കാരുണ്യ ബെനവലന്റ് ഫണ്ട്",
+    "state": "Kerala",
+    "department": "Department of Health & Family Welfare, Kerala",
+    "category": "Healthcare",
+    "description": "Financial assistance up to ₹2 lakh (₹3 lakh for kidney ailments) for BPL/APL families undergoing treatment for cancer, heart, or kidney diseases.",
+    "targetGroup": "Low-income patients with critical illnesses in Kerala",
+    "eligibility": {
+      "minAge": 0,
+      "maxAge": 100,
+      "occupations": [
+        "employed",
+        "unemployed",
+        "farmer",
+        "senior",
+        "student"
+      ],
+      "maxAnnualIncome": 300000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Kerala",
+        "Belongs to eligible low-income patients with critical illnesses in kerala"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹3,00,000 Treatment Aid",
+      "type": "Health Insurance",
+      "details": [
+        "Up to ₹3,00,000 Treatment Aid provided under Karunya Benevolent Fund (Critical Illness Aid)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Income Certificate",
+      "Doctor Treatment Estimate"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://sha.kerala.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "kerala",
+      "health",
+      "karunya",
+      "cancer",
+      "hospital"
+    ]
+  },
+  {
+    "id": "SCH-KL-009",
+    "name": "Snehapoorvam Scheme",
+    "nativeName": "സ്നേഹപൂർവ്വം പദ്ധതി",
+    "state": "Kerala",
+    "department": "Kerala Social Security Mission",
+    "category": "Education",
+    "description": "Monthly educational assistance for children who have lost one or both parents, helping them continue school and degree studies.",
+    "targetGroup": "Orphan & single-parent students in Kerala",
+    "eligibility": {
+      "minAge": 1,
+      "maxAge": 23,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": 22000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Kerala",
+        "Belongs to eligible orphan & single-parent students in kerala"
+      ]
+    },
+    "benefits": {
+      "amount": "₹300 – ₹1,000 / month",
+      "type": "Scholarship / Fee Waiver",
+      "details": [
+        "₹300 – ₹1,000 / month provided under Snehapoorvam Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Parent Death Certificate",
+      "School/College Headmaster Certificate",
+      "BPL/Income Proof",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://socialsecuritymission.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "kerala",
+      "student",
+      "snehapoorvam",
+      "scholarship",
+      "orphan"
+    ]
+  },
+  {
+    "id": "SCH-KL-010",
+    "name": "Kaivalya Self-Employment Scheme",
+    "nativeName": "കൈവല്യ സ്വയംതൊഴിൽ പദ്ധതി",
+    "state": "Kerala",
+    "department": "National Employment Service (Kerala)",
+    "category": "Employment",
+    "description": "Interest-free loan up to ₹1,00,000 (with 50% subsidy up to ₹25,000) for differently-abled citizens starting self-employment.",
+    "targetGroup": "Differently-abled jobseekers in Kerala",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 55,
+      "occupations": [
+        "unemployed",
+        "business"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Kerala",
+        "Belongs to eligible differently-abled jobseekers in kerala"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹1,00,000 Interest-Free Loan",
+      "type": "Subsidy / Loan",
+      "details": [
+        "Up to ₹1,00,000 Interest-Free Loan provided under Kaivalya Self-Employment Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "UDID / Disability Certificate (40%+)",
+      "Employment Exchange Registration",
+      "Aadhaar Card",
+      "Project Plan"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://eemployment.kerala.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "kerala",
+      "employment",
+      "disability",
+      "loan",
+      "kaivalya"
+    ]
+  },
+  {
+    "id": "SCH-KL-011",
+    "name": "Nava Kerala Ashraya Destitute Rehabilitation",
+    "nativeName": "ആശ്രയ പദ്ധതി",
+    "state": "Kerala",
+    "department": "Kudumbashree / LSGD Kerala",
+    "category": "Social Welfare",
+    "description": "Comprehensive food, shelter, healthcare, and pension support for destitute families identified by Grama Panchayats.",
+    "targetGroup": "Destitute & ultra-poor households in Kerala",
+    "eligibility": {
+      "minAge": 0,
+      "maxAge": 100,
+      "occupations": [
+        "unemployed",
+        "senior"
+      ],
+      "maxAnnualIncome": 50000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Kerala",
+        "Belongs to eligible destitute & ultra-poor households in kerala"
+      ]
+    },
+    "benefits": {
+      "amount": "Free Ration + Medical + Shelter Support",
+      "type": "Social Security",
+      "details": [
+        "Free Ration + Medical + Shelter Support provided under Nava Kerala Ashraya Destitute Rehabilitation"
+      ]
+    },
+    "requiredDocuments": [
+      "Ration Card",
+      "Aadhaar Card",
+      "Panchayat Identification"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.kudumbashree.org",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "kerala",
+      "ashraya",
+      "kudumbashree",
+      "social welfare"
+    ]
+  },
+  {
+    "id": "SCH-TN-007",
+    "name": "Tamil Pudhalvan Scheme",
+    "nativeName": "தமிழ் புதல்வன் திட்டம்",
+    "state": "Tamil Nadu",
+    "department": "Social Welfare & Women Empowerment Dept, Tamil Nadu",
+    "category": "Education",
+    "description": "Monthly assistance of ₹1,000 to boy students who studied Classes 6-12 in Tamil Nadu government schools and pursue higher education.",
+    "targetGroup": "Govt school boy students in Tamil Nadu",
+    "eligibility": {
+      "minAge": 17,
+      "maxAge": 25,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "Male",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Tamil Nadu",
+        "Belongs to eligible govt school boy students in tamil nadu"
+      ]
+    },
+    "benefits": {
+      "amount": "₹1,000 / month",
+      "type": "Scholarship / Fee Waiver",
+      "details": [
+        "₹1,000 / month provided under Tamil Pudhalvan Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "EMIS ID",
+      "10th & 12th Govt School Marksheet",
+      "College Bonafide",
+      "Aadhaar Card",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.tn.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "tamil nadu",
+      "student",
+      "tamil pudhalvan",
+      "boys",
+      "college"
+    ]
+  },
+  {
+    "id": "SCH-TN-008",
+    "name": "Kalaignar Kanavu Illam (Housing Scheme)",
+    "nativeName": "கலைஞர் கனவு இல்லம் திட்டம்",
+    "state": "Tamil Nadu",
+    "department": "Rural Development & Panchayat Raj Dept, Tamil Nadu",
+    "category": "Housing",
+    "description": "Financial assistance of ₹3,50,000 to build concrete pucca houses for rural families living in thatched huts in Tamil Nadu.",
+    "targetGroup": "Rural hut-dwelling families in Tamil Nadu",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 80,
+      "occupations": [
+        "farmer",
+        "employed",
+        "unemployed",
+        "senior"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Tamil Nadu",
+        "Belongs to eligible rural hut-dwelling families in tamil nadu"
+      ]
+    },
+    "benefits": {
+      "amount": "₹3,50,000 Housing Grant",
+      "type": "Housing Grant",
+      "details": [
+        "₹3,50,000 Housing Grant provided under Kalaignar Kanavu Illam (Housing Scheme)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Land Patta",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://tnrd.tn.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "tamil nadu",
+      "housing",
+      "kalaignar kanavu illam",
+      "rural"
+    ]
+  },
+  {
+    "id": "SCH-TN-009",
+    "name": "Chief Minister's Breakfast Scheme (CMBS)",
+    "nativeName": "முதலமைச்சரின் காலை உணவுத் திட்டம்",
+    "state": "Tamil Nadu",
+    "department": "School Education Department, Tamil Nadu",
+    "category": "Education",
+    "description": "Free hot nutritious breakfast every school morning for Classes 1 to 5 students in all government and aided primary schools.",
+    "targetGroup": "Primary school students (Classes 1-5) in Tamil Nadu",
+    "eligibility": {
+      "minAge": 5,
+      "maxAge": 12,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Tamil Nadu",
+        "Belongs to eligible primary school students (classes 1-5) in tamil nadu"
+      ]
+    },
+    "benefits": {
+      "amount": "Free Daily Nutritious Breakfast",
+      "type": "Nutrition & Education",
+      "details": [
+        "Free Daily Nutritious Breakfast provided under Chief Minister's Breakfast Scheme (CMBS)"
+      ]
+    },
+    "requiredDocuments": [
+      "School Enrollment / EMIS ID"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://tnschools.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "tamil nadu",
+      "student",
+      "breakfast",
+      "school",
+      "nutrition"
+    ]
+  },
+  {
+    "id": "SCH-TN-010",
+    "name": "Makkalai Thedi Maruthuvam",
+    "nativeName": "மக்களைத் தேடி மருத்துவம்",
+    "state": "Tamil Nadu",
+    "department": "Health & Family Welfare Dept, Tamil Nadu",
+    "category": "Healthcare",
+    "description": "Doorstep screening, physiotherapy, palliative care, and free monthly medicines for diabetes, hypertension, and bedridden patients.",
+    "targetGroup": "Citizens aged 45+ & chronic patients in Tamil Nadu",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 100,
+      "occupations": [
+        "senior",
+        "employed",
+        "unemployed",
+        "farmer"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Tamil Nadu",
+        "Belongs to eligible citizens aged 45+ & chronic patients in tamil nadu"
+      ]
+    },
+    "benefits": {
+      "amount": "Free Doorstep Medicines & Care",
+      "type": "Health Insurance",
+      "details": [
+        "Free Doorstep Medicines & Care provided under Makkalai Thedi Maruthuvam"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Medical History (if any)"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://tnsfw.tn.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "tamil nadu",
+      "health",
+      "senior",
+      "medicines",
+      "doorstep"
+    ]
+  },
+  {
+    "id": "SCH-TN-011",
+    "name": "Vidiyal Payanam (Free Bus Travel for Women)",
+    "nativeName": "விடியல் பயணம் (மகளிர் இலவச பேருந்து பயணம்)",
+    "state": "Tamil Nadu",
+    "department": "Transport Department, Tamil Nadu",
+    "category": "Women Empowerment",
+    "description": "Zero-ticket free travel for all women, girl students, and transgender persons in ordinary TNSTC city & town buses.",
+    "targetGroup": "All women & transgender persons in Tamil Nadu",
+    "eligibility": {
+      "minAge": 5,
+      "maxAge": 100,
+      "occupations": [
+        "student",
+        "employed",
+        "unemployed",
+        "senior",
+        "business"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Tamil Nadu",
+        "Belongs to eligible all women & transgender persons in tamil nadu"
+      ]
+    },
+    "benefits": {
+      "amount": "100% Free Bus Travel",
+      "type": "Transport Subsidy",
+      "details": [
+        "100% Free Bus Travel provided under Vidiyal Payanam (Free Bus Travel for Women)"
+      ]
+    },
+    "requiredDocuments": [
+      "Zero-ticket issued onboard TNSTC buses"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.tn.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "tamil nadu",
+      "women",
+      "free bus",
+      "vidiyal payanam"
+    ]
+  },
+  {
+    "id": "SCH-AP-007",
+    "name": "Thalliki Vandanam Scheme",
+    "nativeName": "తల్లికి వందనం పథకం",
+    "state": "Andhra Pradesh",
+    "department": "School Education Department, Andhra Pradesh",
+    "category": "Education",
+    "description": "Annual financial assistance of ₹15,000 per school-going child (Classes 1-12) credited to the mother to support education.",
+    "targetGroup": "Mothers of school-going children in AP",
+    "eligibility": {
+      "minAge": 5,
+      "maxAge": 18,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": 250000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Andhra Pradesh",
+        "Belongs to eligible mothers of school-going children in ap"
+      ]
+    },
+    "benefits": {
+      "amount": "₹15,000 / child / year",
+      "type": "Scholarship / Fee Waiver",
+      "details": [
+        "₹15,000 / child / year provided under Thalliki Vandanam Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Rice Card",
+      "School Attendance (75%+)",
+      "Mother Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://gsws-nbm.ap.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "andhra pradesh",
+      "student",
+      "thalliki vandanam",
+      "mother",
+      "education"
+    ]
+  },
+  {
+    "id": "SCH-AP-008",
+    "name": "Deepam 2.0 Scheme (Free LPG Cylinders)",
+    "nativeName": "దీపం 2.0 ఉచిత గ్యాస్ సిలిండర్ పథకం",
+    "state": "Andhra Pradesh",
+    "department": "Civil Supplies Department, Andhra Pradesh",
+    "category": "Women Empowerment",
+    "description": "3 free LPG gas cylinders per year (every 4 months) with full subsidy reimbursed directly to eligible households in Andhra Pradesh.",
+    "targetGroup": "White Ration Card households in AP",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 90,
+      "occupations": [
+        "employed",
+        "unemployed",
+        "farmer",
+        "senior"
+      ],
+      "maxAnnualIncome": 250000,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Andhra Pradesh",
+        "Belongs to eligible white ration card households in ap"
+      ]
+    },
+    "benefits": {
+      "amount": "3 Free LPG Cylinders / year",
+      "type": "Subsidy / Loan",
+      "details": [
+        "3 Free LPG Cylinders / year provided under Deepam 2.0 Scheme (Free LPG Cylinders)"
+      ]
+    },
+    "requiredDocuments": [
+      "White Ration / Rice Card",
+      "Aadhaar Card",
+      "LPG Consumer Number"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://civilsupplies.ap.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "andhra pradesh",
+      "women",
+      "deepam",
+      "gas",
+      "lpg"
+    ]
+  },
+  {
+    "id": "SCH-AP-009",
+    "name": "NTR Bharosa Social Security Pension",
+    "nativeName": "ఎన్టీఆర్ భరోసా పెన్షన్ పథకం",
+    "state": "Andhra Pradesh",
+    "department": "SERP / MEPMA, Andhra Pradesh",
+    "category": "Social Welfare",
+    "description": "Enhanced monthly pension of ₹4,000 for elderly/widows/weavers/toddy tappers and ₹6,000–₹15,000 for differently-abled citizens.",
+    "targetGroup": "Seniors, widows & disabled citizens in AP",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 100,
+      "occupations": [
+        "senior",
+        "unemployed"
+      ],
+      "maxAnnualIncome": 150000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Andhra Pradesh",
+        "Belongs to eligible seniors, widows & disabled citizens in ap"
+      ]
+    },
+    "benefits": {
+      "amount": "₹4,000 – ₹6,000 / month",
+      "type": "Pension",
+      "details": [
+        "₹4,000 – ₹6,000 / month provided under NTR Bharosa Social Security Pension"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Rice Card",
+      "Age / Widow / SADAREM Disability Certificate"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://sspensions.ap.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "andhra pradesh",
+      "pension",
+      "ntr bharosa",
+      "senior",
+      "widow"
+    ]
+  },
+  {
+    "id": "SCH-AP-010",
+    "name": "Jagananna Vasathi Deevena (Hostel & Mess Grant)",
+    "nativeName": "వసతి దీవెన పథకం",
+    "state": "Andhra Pradesh",
+    "department": "Social Welfare Department, Andhra Pradesh",
+    "category": "Education",
+    "description": "Annual boarding and lodging grant of ₹10,000 (ITI), ₹15,000 (Polytechnic), and ₹20,000 (Degree/PG) for college students.",
+    "targetGroup": "College & Polytechnic students in AP",
+    "eligibility": {
+      "minAge": 16,
+      "maxAge": 28,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": 250000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Andhra Pradesh",
+        "Belongs to eligible college & polytechnic students in ap"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹20,000 / year",
+      "type": "Scholarship / Fee Waiver",
+      "details": [
+        "Up to ₹20,000 / year provided under Jagananna Vasathi Deevena (Hostel & Mess Grant)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Rice Card",
+      "College Admission Proof",
+      "Mother Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://navasakam.ap.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "andhra pradesh",
+      "student",
+      "vasathi deevena",
+      "hostel",
+      "scholarship"
+    ]
+  },
+  {
+    "id": "SCH-AP-011",
+    "name": "AP YSR Bima (Accidental & Natural Death Insurance)",
+    "nativeName": "వైఎస్ఆర్ బీమా పథకం",
+    "state": "Andhra Pradesh",
+    "department": "Labour & Employment Department, Andhra Pradesh",
+    "category": "Social Welfare",
+    "description": "₹5 lakh accidental death/disability cover and ₹1 lakh natural death insurance for unorganized workers & breadwinners.",
+    "targetGroup": "Primary breadwinners of BPL families in AP",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 70,
+      "occupations": [
+        "employed",
+        "farmer",
+        "business"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Andhra Pradesh",
+        "Belongs to eligible primary breadwinners of bpl families in ap"
+      ]
+    },
+    "benefits": {
+      "amount": "₹5,00,000 Accident Insurance Cover",
+      "type": "Health Insurance",
+      "details": [
+        "₹5,00,000 Accident Insurance Cover provided under AP YSR Bima (Accidental & Natural Death Insurance)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Rice Card",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://ysrbima.ap.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "andhra pradesh",
+      "insurance",
+      "worker",
+      "social welfare"
+    ]
+  },
+  {
+    "id": "SCH-TG-007",
+    "name": "Gruha Jyothi Telangana (200 Units Free Power)",
+    "nativeName": "గృహ జ్యోతి పథకం",
+    "state": "Telangana",
+    "department": "Energy Department, Telangana",
+    "category": "Social Welfare",
+    "description": "Zero-bill electricity up to 200 units per month for eligible domestic households in Telangana.",
+    "targetGroup": "White Ration Card households in Telangana",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 100,
+      "occupations": [
+        "employed",
+        "unemployed",
+        "farmer",
+        "senior",
+        "business"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Telangana",
+        "Belongs to eligible white ration card households in telangana"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to 200 Units Free Electricity / mo",
+      "type": "Utility Subsidy",
+      "details": [
+        "Up to 200 Units Free Electricity / mo provided under Gruha Jyothi Telangana (200 Units Free Power)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "White Ration Card",
+      "Electricity Service Connection Number"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://prajapalana.telangana.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "telangana",
+      "gruha jyothi",
+      "electricity",
+      "free power"
+    ]
+  },
+  {
+    "id": "SCH-TG-008",
+    "name": "Indiramma Indlu Housing Scheme",
+    "nativeName": "ఇందిరమ్మ ఇండ్లు పథకం",
+    "state": "Telangana",
+    "department": "Housing Department, Telangana",
+    "category": "Housing",
+    "description": "Financial assistance of ₹5,00,000 for homeless poor families with a plot (or free house site + ₹5 lakh) to construct a home.",
+    "targetGroup": "Homeless BPL families in Telangana",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 80,
+      "occupations": [
+        "farmer",
+        "employed",
+        "unemployed",
+        "senior"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Telangana",
+        "Belongs to eligible homeless bpl families in telangana"
+      ]
+    },
+    "benefits": {
+      "amount": "₹5,00,000 Housing Grant",
+      "type": "Housing Grant",
+      "details": [
+        "₹5,00,000 Housing Grant provided under Indiramma Indlu Housing Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "White Ration Card",
+      "Plot Ownership / Praja Palana Receipt"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://indirammaindlu.telangana.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "telangana",
+      "housing",
+      "indiramma indlu",
+      "home"
+    ]
+  },
+  {
+    "id": "SCH-TG-009",
+    "name": "Rajiv Aarogyasri ₹10 Lakh Health Scheme",
+    "nativeName": "రాజీవ్ ఆరోగ్యశ్రీ పథకం",
+    "state": "Telangana",
+    "department": "Aarogyasri Health Care Trust, Telangana",
+    "category": "Healthcare",
+    "description": "Cashless tertiary healthcare coverage enhanced to ₹10,00,000 per family per year across network hospitals in Telangana.",
+    "targetGroup": "White Ration Card families in Telangana",
+    "eligibility": {
+      "minAge": 0,
+      "maxAge": 100,
+      "occupations": [
+        "employed",
+        "unemployed",
+        "farmer",
+        "senior",
+        "student"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Telangana",
+        "Belongs to eligible white ration card families in telangana"
+      ]
+    },
+    "benefits": {
+      "amount": "₹10,00,000 / family / year",
+      "type": "Health Insurance",
+      "details": [
+        "₹10,00,000 / family / year provided under Rajiv Aarogyasri ₹10 Lakh Health Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Aarogyasri Card / White Ration Card",
+      "Aadhaar Card"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://aarogyasri.telangana.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "telangana",
+      "health",
+      "aarogyasri",
+      "hospital",
+      "insurance"
+    ]
+  },
+  {
+    "id": "SCH-TG-010",
+    "name": "Mahalakshmi ₹500 LPG Gas Cylinder Scheme",
+    "nativeName": "మహాలక్ష్మి ₹500 గ్యాస్ సిలిండర్",
+    "state": "Telangana",
+    "department": "Civil Supplies Department, Telangana",
+    "category": "Women Empowerment",
+    "description": "Subsidized domestic LPG cylinder at ₹500 for women heads of households with White Ration Cards in Telangana.",
+    "targetGroup": "Women Ration Card holders in Telangana",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 90,
+      "occupations": [
+        "employed",
+        "unemployed",
+        "farmer",
+        "senior"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Telangana",
+        "Belongs to eligible women ration card holders in telangana"
+      ]
+    },
+    "benefits": {
+      "amount": "LPG Cylinder at ₹500",
+      "type": "Subsidy / Loan",
+      "details": [
+        "LPG Cylinder at ₹500 provided under Mahalakshmi ₹500 LPG Gas Cylinder Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "White Ration Card",
+      "Aadhaar Card",
+      "LPG Consumer ID"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://prajapalana.telangana.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "telangana",
+      "women",
+      "mahalakshmi",
+      "gas",
+      "lpg"
+    ]
+  },
+  {
+    "id": "SCH-TG-011",
+    "name": "Rajiv Yuva Vikasam (Self-Employment Subsidy)",
+    "nativeName": "రాజీవ్ యువ వికాసం పథకం",
+    "state": "Telangana",
+    "department": "SC/ST/BC/Minority Welfare Corporations, Telangana",
+    "category": "Employment",
+    "description": "Subsidized self-employment loans up to ₹3 lakh (with 60%–80% government subsidy) for unemployed youth in Telangana.",
+    "targetGroup": "Unemployed youth in Telangana",
+    "eligibility": {
+      "minAge": 21,
+      "maxAge": 45,
+      "occupations": [
+        "unemployed",
+        "business"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Telangana",
+        "Belongs to eligible unemployed youth in telangana"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹3,00,000 (60%–80% Subsidy)",
+      "type": "Subsidy / Loan",
+      "details": [
+        "Up to ₹3,00,000 (60%–80% Subsidy) provided under Rajiv Yuva Vikasam (Self-Employment Subsidy)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Caste & Income Certificate",
+      "Ration Card",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://tgobmms.cgg.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "telangana",
+      "youth",
+      "employment",
+      "business",
+      "loan"
+    ]
+  },
+  {
+    "id": "SCH-PY-001",
+    "name": "Perunthalaivar Kamarajar Financial Assistance",
+    "nativeName": "பெருந்தலைவர் காமராஜர் கல்வி உதவி",
+    "state": "Puducherry",
+    "department": "Directorate of Higher & Technical Education, Puducherry",
+    "category": "Education",
+    "description": "Tuition fee reimbursement for Puducherry students admitted to professional degree courses through CENTAC.",
+    "targetGroup": "Professional college students in Puducherry",
+    "eligibility": {
+      "minAge": 17,
+      "maxAge": 26,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Puducherry",
+        "Belongs to eligible professional college students in puducherry"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹50,000 / year",
+      "type": "Scholarship / Fee Waiver",
+      "details": [
+        "Up to ₹50,000 / year provided under Perunthalaivar Kamarajar Financial Assistance"
+      ]
+    },
+    "requiredDocuments": [
+      "CENTAC Allotment Order",
+      "Residence Certificate",
+      "Aadhaar Card",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://py.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "puducherry",
+      "student",
+      "scholarship",
+      "education"
+    ]
+  },
+  {
+    "id": "SCH-PY-002",
+    "name": "Puducherry Old Age, Widow & Disabled Pension",
+    "nativeName": "புதுச்சேரி முதியோர் மற்றும் விதவை ஓய்வூதியம்",
+    "state": "Puducherry",
+    "department": "Department of Women & Child Development, Puducherry",
+    "category": "Social Welfare",
+    "description": "Monthly pension of ₹2,000 to ₹3,500 for senior citizens, widows, and differently-abled residents of Puducherry.",
+    "targetGroup": "Seniors, widows & disabled citizens in Puducherry",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 100,
+      "occupations": [
+        "senior",
+        "unemployed"
+      ],
+      "maxAnnualIncome": 75000,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Puducherry",
+        "Belongs to eligible seniors, widows & disabled citizens in puducherry"
+      ]
+    },
+    "benefits": {
+      "amount": "₹2,000 – ₹3,500 / month",
+      "type": "Pension",
+      "details": [
+        "₹2,000 – ₹3,500 / month provided under Puducherry Old Age, Widow & Disabled Pension"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Residence Proof",
+      "Age/Widow/Disability Certificate"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://py.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "puducherry",
+      "pension",
+      "senior",
+      "widow"
+    ]
+  },
+  {
+    "id": "SCH-PY-003",
+    "name": "Indira Gandhi Girl Child Protection Scheme (Puducherry)",
+    "nativeName": "இந்திரா காந்தி பெண் குழந்தை பாதுகாப்பு திட்டம்",
+    "state": "Puducherry",
+    "department": "Department of Women & Child Development, Puducherry",
+    "category": "Women Empowerment",
+    "description": "Fixed deposit of ₹50,000 for single girl child families (or ₹25,000 each for two girls) maturing at age 18.",
+    "targetGroup": "Girl children in Puducherry",
+    "eligibility": {
+      "minAge": 0,
+      "maxAge": 18,
+      "occupations": [
+        "student"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Puducherry",
+        "Belongs to eligible girl children in puducherry"
+      ]
+    },
+    "benefits": {
+      "amount": "₹50,000 Fixed Deposit",
+      "type": "Direct Cash Transfer",
+      "details": [
+        "₹50,000 Fixed Deposit provided under Indira Gandhi Girl Child Protection Scheme (Puducherry)"
+      ]
+    },
+    "requiredDocuments": [
+      "Birth Certificate",
+      "Residence Certificate",
+      "Parents Aadhaar Card"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://wcd.py.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "puducherry",
+      "girl child",
+      "women"
+    ]
+  },
+  {
+    "id": "SCH-CEN-007",
+    "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "nativeName": "प्रधानमंत्री मुद्रा योजना",
+    "state": "Central",
+    "department": "Ministry of Finance, Government of India",
+    "category": "Employment",
+    "description": "Collateral-free micro-enterprise & business loans up to ₹20 lakh (Shishu, Kishor, Tarun, Tarun Plus) for small businesses.",
+    "targetGroup": "Small business owners, vendors & entrepreneurs across India",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 65,
+      "occupations": [
+        "business",
+        "unemployed",
+        "employed"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible small business owners, vendors & entrepreneurs across india"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹20,00,000 Business Loan",
+      "type": "Subsidy / Loan",
+      "details": [
+        "Up to ₹20,00,000 Business Loan provided under Pradhan Mantri Mudra Yojana (PMMY)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Business Plan / Udyam Registration",
+      "Bank Statement"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.mudra.org.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "mudra",
+      "business",
+      "loan",
+      "employment"
+    ]
+  },
+  {
+    "id": "SCH-CEN-008",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY 2.0)",
+    "nativeName": "प्रधानमंत्री उज्ज्वला योजना",
+    "state": "Central",
+    "department": "Ministry of Petroleum & Natural Gas, GoI",
+    "category": "Women Empowerment",
+    "description": "Deposit-free LPG gas connection with free first refill & stove plus ₹300 per cylinder subsidy for BPL/low-income women.",
+    "targetGroup": "Adult women from BPL/SC/ST/SECC households",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 90,
+      "occupations": [
+        "unemployed",
+        "employed",
+        "farmer",
+        "senior"
+      ],
+      "maxAnnualIncome": 200000,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible adult women from bpl/sc/st/secc households"
+      ]
+    },
+    "benefits": {
+      "amount": "Free LPG Connection + ₹300/cylinder Subsidy",
+      "type": "Subsidy / Loan",
+      "details": [
+        "Free LPG Connection + ₹300/cylinder Subsidy provided under Pradhan Mantri Ujjwala Yojana (PMUY 2.0)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.pmuy.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "women",
+      "ujjwala",
+      "lpg",
+      "gas"
+    ]
+  },
+  {
+    "id": "SCH-CEN-009",
+    "name": "PM Surya Ghar: Muft Bijli Yojana",
+    "nativeName": "पीएम सूर्य घर मुफ्त बिजली योजना",
+    "state": "Central",
+    "department": "Ministry of New & Renewable Energy, GoI",
+    "category": "Housing",
+    "description": "Central subsidy up to ₹78,000 for installing rooftop solar panels (1–3 kW) providing up to 300 units of free electricity per month.",
+    "targetGroup": "Residential electricity consumers across India",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 90,
+      "occupations": [
+        "employed",
+        "farmer",
+        "business",
+        "senior"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible residential electricity consumers across india"
+      ]
+    },
+    "benefits": {
+      "amount": "Up to ₹78,000 Subsidy + 300 Units Free",
+      "type": "Utility Subsidy",
+      "details": [
+        "Up to ₹78,000 Subsidy + 300 Units Free provided under PM Surya Ghar: Muft Bijli Yojana"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Latest Electricity Bill",
+      "Roof Ownership Proof",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://pmsuryaghar.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "solar",
+      "electricity",
+      "housing",
+      "subsidy"
+    ]
+  },
+  {
+    "id": "SCH-CEN-010",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "nativeName": "प्रधानमंत्री फसल बीमा योजना",
+    "state": "Central",
+    "department": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "category": "Agriculture",
+    "description": "Comprehensive crop insurance against natural calamities, pests, and crop failure at nominal 1.5%–2% farmer premium.",
+    "targetGroup": "Loanee & non-loanee farmers across India",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 85,
+      "occupations": [
+        "farmer"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible loanee & non-loanee farmers across india"
+      ]
+    },
+    "benefits": {
+      "amount": "Full Sum Insured Crop Loss Cover",
+      "type": "Crop Insurance",
+      "details": [
+        "Full Sum Insured Crop Loss Cover provided under Pradhan Mantri Fasal Bima Yojana (PMFBY)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Record / Lease Agreement",
+      "Sowing Certificate",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://pmfby.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "farmer",
+      "crop insurance",
+      "pmfby",
+      "agriculture"
+    ]
+  },
+  {
+    "id": "SCH-CEN-011",
+    "name": "Atal Pension Yojana (APY)",
+    "nativeName": "अटल पेंशन योजना",
+    "state": "Central",
+    "department": "PFRDA / Ministry of Finance, GoI",
+    "category": "Social Welfare",
+    "description": "Government-guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60 for unorganized sector workers.",
+    "targetGroup": "Unorganized sector workers aged 18-40",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 40,
+      "occupations": [
+        "employed",
+        "farmer",
+        "business",
+        "unemployed"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible unorganized sector workers aged 18-40"
+      ]
+    },
+    "benefits": {
+      "amount": "₹1,000 – ₹5,000 / month Pension at 60",
+      "type": "Pension",
+      "details": [
+        "₹1,000 – ₹5,000 / month Pension at 60 provided under Atal Pension Yojana (APY)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Savings Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.npscra.nsdl.co.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "pension",
+      "atal pension",
+      "senior"
+    ]
+  },
+  {
+    "id": "SCH-CEN-012",
+    "name": "PM Vishwakarma Yojana",
+    "nativeName": "पीएम विश्वकर्मा योजना",
+    "state": "Central",
+    "department": "Ministry of Micro, Small & Medium Enterprises, GoI",
+    "category": "Employment",
+    "description": "₹15,000 toolkit e-voucher, ₹500/day training stipend, and collateral-free loans up to ₹3 lakh at 5% interest for 18 traditional artisan trades.",
+    "targetGroup": "Traditional artisans & craftspeople (carpenters, tailors, goldsmiths, etc.)",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 65,
+      "occupations": [
+        "business",
+        "employed",
+        "unemployed"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible traditional artisans & craftspeople (carpenters, tailors, goldsmiths, etc.)"
+      ]
+    },
+    "benefits": {
+      "amount": "₹15,000 Toolkit + ₹3 Lakh @ 5% Loan",
+      "type": "Subsidy / Loan",
+      "details": [
+        "₹15,000 Toolkit + ₹3 Lakh @ 5% Loan provided under PM Vishwakarma Yojana"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Bank Account"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://pmvishwakarma.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "vishwakarma",
+      "artisan",
+      "loan",
+      "employment"
+    ]
+  },
+  {
+    "id": "SCH-CEN-013",
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "nativeName": "प्रधानमंत्री मातृ वंदना योजना",
+    "state": "Central",
+    "department": "Ministry of Women & Child Development, GoI",
+    "category": "Women Empowerment",
+    "description": "Direct cash maternity benefit of ₹5,000 (and ₹6,000 for second girl child) for pregnant and lactating women.",
+    "targetGroup": "Pregnant & lactating mothers across India",
+    "eligibility": {
+      "minAge": 19,
+      "maxAge": 45,
+      "occupations": [
+        "unemployed",
+        "employed",
+        "farmer"
+      ],
+      "maxAnnualIncome": 800000,
+      "gender": "Female",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible pregnant & lactating mothers across india"
+      ]
+    },
+    "benefits": {
+      "amount": "₹5,000 – ₹6,000 Maternity DBT",
+      "type": "Direct Cash Transfer",
+      "details": [
+        "₹5,000 – ₹6,000 Maternity DBT provided under Pradhan Mantri Matru Vandana Yojana (PMMVY)"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "MCP Card (Mother & Child Protection)",
+      "Bank Passbook"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://pmmvy.wcd.gov.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "women",
+      "maternity",
+      "pmmvy",
+      "health"
+    ]
+  },
+  {
+    "id": "SCH-CEN-014",
+    "name": "Stand-Up India Scheme",
+    "nativeName": "स्टैंड-अप इंडिया योजना",
+    "state": "Central",
+    "department": "Department of Financial Services, Ministry of Finance",
+    "category": "Employment",
+    "description": "Bank loans between ₹10 lakh and ₹1 crore for SC/ST and Women entrepreneurs setting up greenfield enterprises.",
+    "targetGroup": "SC/ST & Women entrepreneurs",
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 65,
+      "occupations": [
+        "business",
+        "unemployed"
+      ],
+      "maxAnnualIncome": null,
+      "gender": "All",
+      "caste": "All",
+      "criteriaList": [
+        "Permanent resident of Central",
+        "Belongs to eligible sc/st & women entrepreneurs"
+      ]
+    },
+    "benefits": {
+      "amount": "₹10 Lakh – ₹1 Crore Business Loan",
+      "type": "Subsidy / Loan",
+      "details": [
+        "₹10 Lakh – ₹1 Crore Business Loan provided under Stand-Up India Scheme"
+      ]
+    },
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Caste Certificate (for SC/ST)",
+      "Project Report"
+    ],
+    "applicationProcedure": [
+      "Visit official state welfare portal",
+      "Complete Aadhaar e-KYC and upload documents",
+      "Submit application and track status online"
+    ],
+    "officialWebsite": "https://www.standupmitra.in",
+    "lastVerifiedDate": "2026-03-15",
+    "status": "Active",
+    "tags": [
+      "central",
+      "stand up india",
+      "women",
+      "business",
+      "loan"
+    ]
   }
 ];

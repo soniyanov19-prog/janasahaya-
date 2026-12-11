@@ -29,7 +29,7 @@ app.get('/api/health', (req, res) => {
     status: 'online',
     portal: 'JanaSahay – Smart Government Schemes Discovery Portal',
     timestamp: new Date().toISOString(),
-    statesCovered: ['Karnataka', 'Kerala', 'Tamil Nadu', 'Andhra Pradesh', 'Telangana', 'Central']
+    statesCovered: ['Karnataka', 'Kerala', 'Tamil Nadu', 'Andhra Pradesh', 'Telangana', 'Puducherry', 'Central']
   });
 });
 

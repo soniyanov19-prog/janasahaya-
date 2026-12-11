@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../components/Icons';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { useLanguage } from '../context/LanguageContext';
+import { ALL_INDIA_STATES } from '../data/allStatesData';
 
 export const NotificationsPage = () => {
   const { t } = useLanguage();
@@ -141,12 +142,10 @@ export const NotificationsPage = () => {
               style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem' }}
             >
               <option value="All">All States</option>
-              <option value="Karnataka">Karnataka</option>
-              <option value="Kerala">Kerala</option>
-              <option value="Tamil Nadu">Tamil Nadu</option>
-              <option value="Andhra Pradesh">Andhra Pradesh</option>
-              <option value="Telangana">Telangana</option>
-              <option value="Central">Central</option>
+              {ALL_INDIA_STATES.map(st => {
+                const val = st.id === 'central' ? 'Central' : st.name;
+                return <option key={st.id} value={val}>{st.name}</option>;
+              })}
             </select>
           </div>
 
